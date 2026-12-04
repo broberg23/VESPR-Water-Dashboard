@@ -459,6 +459,59 @@ body{background:#f6f5f0;font-family:Arial,Helvetica,sans-serif;color:var(--text)
       </div>
     </div>
   </section>
+<section class="glass p-3 p-lg-4 mb-4" id="basin-remote">
+<style>
+#basin-remote .rs-tools{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 12px} #basin-remote button{border:1px solid #d4d9d0;background:#f5f5f0;color:#263b37;border-radius:8px;padding:8px 13px;font:inherit;font-size:14px} #basin-remote button.active{background:#dce8e3;border-color:#819d91;font-weight:600} #rs-map{height:clamp(340px,45vw,590px);border:1px solid #d4d9d0;border-radius:12px;overflow:hidden;background:#e8ece7} #basin-remote .rs-time{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px} #rs-slider{flex:1;min-width:140px;accent-color:#658b86} #rs-status:empty{display:none} #rs-status{font-size:13px;margin-top:8px;color:#52615c} #rs-legend img{max-width:100%;max-height:110px} #basin-remote .leaflet-container{font-family:Arial,sans-serif}
+</style>
+<div class="section-title mb-3"><i class="bi bi-globe-americas fs-2 accent-cyan"></i><div><h2 class="h4 mb-0">Basin remote sensing &amp; watershed conditions</h2><div class="tiny">Latest available imagery across the Platte River Basin · NOAA, USNIC and NASA Earthdata GIBS</div></div></div>
+<div class="rs-tools" id="rs-buttons"></div>
+<div id="rs-map" aria-label="Interactive regional satellite map"></div>
+<div class="rs-time"><span>Previous observation</span><input id="rs-slider" type="range" min="0" max="0" value="0" aria-label="Imagery observation date"><span>Latest available</span><button id="rs-latest" type="button">Latest</button><button id="rs-reset" type="button">Reset extent</button></div>
+<div class="rs-time"><strong id="rs-date">Checking imagery availability…</strong><label>Opacity <input id="rs-opacity" type="range" min="0" max="100" value="65"></label><a id="rs-source" href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener">Open NASA Worldview ↗</a></div>
+<div id="rs-status" role="status"></div><div id="rs-retrieved" class="tiny mt-1" aria-live="polite">Last retrieved: pending</div><div id="rs-legend"></div><div id="rs-context" class="tiny mt-2" style="font-weight:500"></div>
+</section>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(()=>{
+const root=document.getElementById('basin-remote'), $=id=>document.getElementById(id), endpoint='https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi';
+const groups=[['Snow cover',/snow cover|snow_cover|snow extent/i,/^(MODIS_Terra_NDSI_Snow_Cover|MODIS_Aqua_NDSI_Snow_Cover|VIIRS_SNPP_NDSI_Snow_Cover|VIIRS_NOAA20_NDSI_Snow_Cover)$/i],['SWE',/snow water equivalent|snow_water_equivalent/i],['Soil moisture',/soil moisture|soil_moisture/i,/SMAP.*Soil_Moisture/],['NDVI',/NDVI|normalized difference vegetation index/i,/MODIS_Terra_NDVI_8Day/],['Precipitation',/precipitation/i,/IMERG.*Precipitation/]];
+if(!window.L){$('rs-status').textContent='Map library unavailable. Open NASA Worldview using the link above.';return;}
+const bounds=[[38,-110],[44,-96]],map=L.map('rs-map',{scrollWheelZoom:false}).fitBounds(bounds);
+const imagery=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri, Maxar, Earthstar Geographics and GIS User Community',maxNativeZoom:17,maxZoom:19});
+const topo=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri and contributors',maxNativeZoom:17,maxZoom:19});
+const labels=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{pane:'overlayPane',attribution:'Esri'});imagery.addTo(map);L.control.layers({'Satellite imagery':imagery,'Topographic':topo},{'Boundaries and places':labels}).addTo(map);labels.addTo(map);
+for(const base of [imagery,topo]){let errors=0;base.on('tileerror',()=>{if(++errors>=3&&map.hasLayer(base)){map.removeLayer(base);if(base===imagery)topo.addTo(map);}});base.on('tileload',()=>{errors=0;});}
+let layers=[],overlay=null,dates=[],selected=null,token=0,autoRetry=0;
+const context=["Snow-covered areas indicate snow extent, not depth.","Lower legend values = less water stored in snow; higher values = more.","Lower values = drier soil; higher values = wetter soil.","Low NDVI = sparse vegetation; high NDVI = greener vegetation.","Lower values = less precipitation; higher values = more."];
+function pending(){ $('rs-retrieved').textContent='Last retrieved: awaiting imagery…'; }
+function retrieved(ok){ $('rs-retrieved').textContent=ok?'Last retrieved: '+new Date().toLocaleString('en-US',{timeZone:'America/Chicago',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'Last retrieved: unavailable'; }
+const iso=d=>d.toISOString().slice(0,10), day=86400000;
+function available(text,def){const now=Date.now(), cutoff=now-365*day, result=new Set();for(const part of (text||def||'').split(',')){const p=part.trim().split('/');if(p.length===1){if(/^\d{4}-\d\d-\d\d/.test(p[0])&&Date.parse(p[0])<=now)result.add(p[0].slice(0,10));continue;}const a=Date.parse(p[0]),b=Math.min(Date.parse(p[1]),now);if(!Number.isFinite(a)||!Number.isFinite(b))continue;const step=Number((p[2]||'P1D').match(/^P(\d+)D$/)?.[1]);if(!step){result.add(iso(new Date(b)));continue;}const n=Math.max(0,Math.ceil((cutoff-a)/(step*day)));for(let t=a+n*step*day;t<=b;t+=step*day)result.add(iso(new Date(t)));}if(def&&/^\d{4}-\d\d-\d\d/.test(def)&&Date.parse(def)<=now)result.add(def.slice(0,10));return [...result].sort().slice(-120);}
+function draw(){if(!selected||!dates.length)return;const date=dates[Number($('rs-slider').value)], my=++token;pending();if(overlay)map.removeLayer(overlay);$('rs-date').textContent='Product date: '+date;$('rs-status').textContent='Loading imagery…';let errors=0,loaded=0,stamped=false;overlay=L.tileLayer.wms(endpoint,{layers:selected.name,format:'image/png',transparent:true,version:'1.1.1',time:date,opacity:Number($('rs-opacity').value)/100,attribution:'NASA EOSDIS GIBS'});overlay.on('tileerror',()=>{if(my===token)errors++;});overlay.on('tileload',()=>{if(my===token)loaded++;});overlay.on('load',()=>{if(my===token&&loaded===0&&Number($('rs-slider').value)>0&&autoRetry<7){autoRetry++;$('rs-slider').value=Number($('rs-slider').value)-1;draw();return;}if(my===token&&!stamped){retrieved(loaded>0);stamped=loaded>0;}if(my===token)$('rs-status').textContent=loaded?'':'No imagery received. Try an earlier date.';});overlay.addTo(map);}
+
+const noaa='https://mapservices.weather.noaa.gov/raster/rest/services/';
+let activeTab=0;
+function showSnow(i){
+ const snow=i===0, service=noaa+(snow?'obs/usnic_ims_snow_ice_1km/ImageServer':'snow/NOHRSC_Snow_Analysis/MapServer');
+ const title=snow?'USNIC IMS snow and ice cover (1 km)':'NOAA NOHRSC snow water equivalent';
+ const my=++token; pending(); if(overlay)map.removeLayer(overlay); selected=null; dates=[];
+ $('rs-slider').disabled=true; $('rs-date').textContent='Latest published analysis'; $('rs-status').textContent='Loading imagery…';
+ $('rs-source').href=snow?'https://usicecenter.gov/Products/ImsHome':'https://www.nohrsc.noaa.gov/nsa/'; $('rs-source').textContent=snow?'Open USNIC IMS ↗':'Open NOAA snow analysis ↗';
+ $('rs-legend').replaceChildren();
+ const note=document.createElement('div'); note.textContent=snow?'Daily multisensor snow/ice extent.':'Liquid water content of snowpack (modeled analysis).'; $('rs-legend').append(note);
+ const Export=L.TileLayer.extend({getTileUrl:function(c){const b=this._tileCoordsToBounds(c), sw=map.options.crs.project(b.getSouthWest()),ne=map.options.crs.project(b.getNorthEast());const q=new URLSearchParams({bbox:[sw.x,sw.y,ne.x,ne.y].join(','),bboxSR:'3857',imageSR:'3857',size:'256,256',format:'png32',f:'image',_refresh:String(Math.floor(Date.now()/60000))});if(snow){q.set('renderingRule',JSON.stringify({rasterFunction:'rft_usnic_ims_1km'}));q.set('noData','0,1,2');q.set('noDataInterpretation','esriNoDataMatchAny');q.set('interpolation','RSP_NearestNeighbor');}else{q.set('transparent','true');q.set('layers','show:4,7');}return service+(snow?'/exportImage?':'/export?')+q;}});
+ let loaded=0,errors=0,stamped=false; overlay=new Export('',{opacity:Number($('rs-opacity').value)/100,attribution:snow?'USNIC / NOAA':'NOAA NOHRSC',maxZoom:19,maxNativeZoom:10});overlay.on('tileload',()=>loaded++);overlay.on('tileerror',()=>errors++);overlay.on('load',()=>{if(my===token&&!stamped){retrieved(loaded>0);stamped=loaded>0;}if(my===token)$('rs-status').textContent=loaded?'':'Imagery unavailable; use source link to check service.';});overlay.addTo(map);
+ if(!snow){fetch(service+'/legend?f=json').then(r=>r.json()).then(d=>{if(my!==token)return;const layer=d.layers?.find(l=>l.layerId===7)||d.layers?.find(l=>l.layerId===4);for(const item of layer?.legend||[]){const span=document.createElement('span');span.style.cssText='display:inline-flex;align-items:center;gap:4px;margin:4px 9px 0 0;font-size:12px';const img=document.createElement('img');img.src='data:image/png;base64,'+item.imageData;img.style.maxHeight='18px';span.append(img,document.createTextNode(item.label||''));$('rs-legend').append(span);}}).catch(()=>{});}
+}
+
+function choose(i){activeTab=i;pending();$('rs-context').textContent=context[i];root.querySelectorAll('.rs-tools button').forEach((b,k)=>b.classList.toggle('active',i===k));if(i<2){showSnow(i);return;}$('rs-source').href='https://worldview.earthdata.nasa.gov/';$('rs-source').textContent='Open NASA Worldview ↗';autoRetry=0;const [label,re,preferred]=groups[i];root.querySelectorAll('.rs-tools button').forEach((b,j)=>b.classList.toggle('active',i===j));const candidates=layers.filter(x=>re.test(x.title+' '+x.name)&&x.dates.length&& (i!==0 || !/monthly|annual|8.day|weekly|climatolog|average|anomaly/i.test(x.title+' '+x.name)));if(i===0){for(const name of ['MODIS_Terra_NDSI_Snow_Cover','MODIS_Aqua_NDSI_Snow_Cover']){if(!candidates.some(x=>x.name===name)){candidates.push({name,title:name,dates:Array.from({length:30},(_,j)=>iso(new Date(Date.now()-(30-j)*day))) });}}candidates.sort((a,b)=>Number(!!preferred?.test(b.name))-Number(!!preferred?.test(a.name)) || b.dates.at(-1).localeCompare(a.dates.at(-1)));}selected=i===0?candidates[0]:(candidates.find(x=>preferred&&preferred.test(x.name))||candidates[0]);if(overlay){map.removeLayer(overlay);overlay=null;}++token;$('rs-legend').replaceChildren();if(!selected){retrieved(false);dates=[];$('rs-slider').disabled=true;$('rs-date').textContent='No dated product available';$('rs-status').textContent=label+' is not available from the retrieved GIBS catalog. No substitute data displayed.';return;}dates=selected.dates;$('rs-slider').disabled=false;$('rs-slider').max=dates.length-1;$('rs-slider').value=dates.length-1;if(selected.legend){const img=document.createElement('img');img.src=selected.legend;img.alt='Official product legend';img.onerror=()=>img.remove();$('rs-legend').append(img);}draw();}
+groups.forEach(([label],i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>choose(i);$('rs-buttons').append(b);});$('rs-slider').oninput=()=>{autoRetry=7;draw();};$('rs-latest').onclick=()=>{if(activeTab<2){showSnow(activeTab);return;}autoRetry=0;$('rs-slider').value=$('rs-slider').max;draw();};$('rs-reset').onclick=()=>map.fitBounds(bounds);$('rs-opacity').oninput=()=>overlay?.setOpacity(Number($('rs-opacity').value)/100);
+choose(0);
+(async()=>{try{const r=await fetch(endpoint+'?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0',{cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);const xml=new DOMParser().parseFromString(await r.text(),'text/xml');const child=(e,n)=>Array.from(e.children).find(c=>c.localName===n);layers=Array.from(xml.getElementsByTagNameNS('*','Layer')).map(e=>{const name=child(e,'Name')?.textContent,title=child(e,'Title')?.textContent||name;const dim=Array.from(e.children).find(c=>['Dimension','Extent'].includes(c.localName)&&c.getAttribute('name')?.toLowerCase()==='time');const legend=e.getElementsByTagNameNS('*','LegendURL')[0]?.getElementsByTagNameNS('*','OnlineResource')[0]?.getAttributeNS('http://www.w3.org/1999/xlink','href');return {name,title,dates:available(dim?.textContent,dim?.getAttribute('default')),legend};}).filter(x=>x.name&&x.dates.length);if(!layers.length)throw Error('No dated layers in catalog');if(activeTab>=2)choose(activeTab);}catch(e){if(activeTab>=2)choose(activeTab);}})();
+})();
+</script>
+
 
   <section class="glass p-3 p-lg-4 mb-4">
     <div class="section-title mb-3">
@@ -831,8 +884,8 @@ function renderStorageBreakdown() {
   const nePct = combined ? (neTotal / combined) * 100 : 0;
 
   document.getElementById('wyStorageTotal').textContent = `${fmt(wyTotal,0)} ac-ft`;
-  document.getElementById('neStorageTotal').textContent = `${fmt(neTotal,0)} ac-ft (incl. estimates)`;
-  document.getElementById('combinedStorageTotal').textContent = `${fmt(combined,0)} ac-ft (incl. estimates)`;
+  document.getElementById('neStorageTotal').textContent = `${fmt(neTotal,0)} ac-ft`;
+  document.getElementById('combinedStorageTotal').textContent = `${fmt(combined,0)} ac-ft`;
   document.getElementById('wyStoragePct').textContent = `${fmt(wyPct,1)}% of displayed total`;
   document.getElementById('neStoragePct').textContent = `${fmt(nePct,1)}% of displayed total`;
 
