@@ -384,12 +384,16 @@ body{background:#f6f5f0;font-family:Arial,Helvetica,sans-serif;color:var(--text)
 </style>
 <style>
 .navbar .container {flex-wrap:wrap; gap:8px;} .navbar .container > .d-flex {flex:1 1 100%;} .navbar .chip {white-space:nowrap;} html {scroll-padding-top: 150px;} @media(max-width:600px){html{scroll-padding-top:220px;}}
+</style><style>
+.navbar .container > .dashboard-jump-links {display:flex; flex-wrap:nowrap!important; gap:clamp(4px,.8vw,14px); align-items:center; justify-content:space-between; overflow-x:auto; min-width:0; padding:2px 0 5px; scrollbar-width:thin;}
+.navbar .dashboard-jump-links .chip {flex:0 0 auto; font-size:clamp(11px,.85vw,13px); padding:5px 3px; color:#17627a; text-decoration:underline!important; text-underline-offset:3px; border:0; border-radius:4px; white-space:nowrap;}
+.navbar .dashboard-jump-links .chip:hover,.navbar .dashboard-jump-links .chip:focus-visible {background:#dce9ec;color:#10465a;}
 </style></head>
 <body>
 <nav class="navbar navbar-expand-lg sticky-top">
 <div class="container py-2">
 <a class="navbar-brand" href="#"><i class="bi bi-droplet-half me-2 accent-cyan"></i>Platte River Water Dashboard</a>
-<div class="d-flex gap-2 flex-wrap"><a class="chip text-decoration-none" href="#snowpack"><i class="bi bi-cloud-snow"></i> Snowpack</a><a class="chip text-decoration-none" href="#basin-remote"><i class="bi bi-globe"></i> Satellite imagery</a><a class="chip text-decoration-none" href="#reservoirs"><i class="bi bi-water"></i> Reservoir storage</a><a class="chip text-decoration-none" href="#reservoir-conditions"><i class="bi bi-graph-up"></i> Reservoir conditions</a><a class="chip text-decoration-none" href="#mac-outlook"><i class="bi bi-graph-down"></i> Lake McConaughy outlook</a><a class="chip text-decoration-none" href="#canal-diversions"><i class="bi bi-diagram-3"></i> Canal diversions</a><a class="chip text-decoration-none" href="#gages"><i class="bi bi-activity"></i> Stream gages</a><a class="chip text-decoration-none" href="#prripHydrologySection"><i class="bi bi-clipboard-data"></i> PRRIP hydrology</a><a class="chip text-decoration-none" href="#evapotranspiration"><i class="bi bi-sun"></i> Evapotranspiration</a><a class="chip text-decoration-none" href="#drought"><i class="bi bi-exclamation-triangle"></i> Drought monitor</a></div>
+<div class="d-flex dashboard-jump-links"><a class="chip text-decoration-none" href="#snowpack">Snowpack</a><a class="chip text-decoration-none" href="#basin-remote">Satellite imagery</a><a class="chip text-decoration-none" href="#reservoirs">Reservoir storage</a><a class="chip text-decoration-none" href="#reservoir-conditions">Reservoir conditions</a><a class="chip text-decoration-none" href="#mac-outlook">Lake McConaughy outlook</a><a class="chip text-decoration-none" href="#canal-diversions">Canal diversions</a><a class="chip text-decoration-none" href="#gages">Stream gages</a><a class="chip text-decoration-none" href="#prripHydrologySection">PRRIP hydrology</a><a class="chip text-decoration-none" href="#evapotranspiration">Evapotranspiration</a><a class="chip text-decoration-none" href="#drought">Drought monitor</a></div>
 </div>
 </nav>
 <main class="container py-4 py-lg-5">
