@@ -1026,8 +1026,8 @@ const currentPointFrontPlugin = {
     if (!Number.isFinite(x) || !Number.isFinite(y)) return;
     const {ctx} = chart;
     ctx.save();
-    ctx.fillStyle = '#b65a16';
-    ctx.strokeStyle = '#fff2d8';
+    ctx.fillStyle = '#f97316';
+    ctx.strokeStyle = '#f97316';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(x, y, 7, 0, Math.PI * 2);
@@ -1040,6 +1040,14 @@ const currentPointFrontPlugin = {
 function reservoirChartOptions() {
   const opts = chartOptions('Elevation (ft)');
   opts.plugins.legend.labels.filter = item => ['Median','Median peak','Current elevation'].includes(item.text);
+  opts.plugins.legend.labels.usePointStyle = true;
+  opts.plugins.legend.labels.pointStyleWidth = 24;
+  opts.plugins.legend.labels.generateLabels = chart => Chart.defaults.plugins.legend.labels.generateLabels(chart).map(item => {
+    if (item.text === 'Median') return {...item, pointStyle:'line', strokeStyle:'#287746', lineWidth:2.4};
+    if (item.text === 'Median peak') return {...item, pointStyle:'crossRot', strokeStyle:'#000000', fillStyle:'#000000', lineWidth:2.5};
+    if (item.text === 'Current elevation') return {...item, pointStyle:'circle', strokeStyle:'#f97316', fillStyle:'#f97316', lineWidth:1};
+    return item;
+  });
   opts.plugins.tooltip = {
     callbacks: {
       label(context) {
@@ -1306,8 +1314,8 @@ function renderReservoirCards() {
           });
           bandDatasets.push(
             { label:'Median', data:r.series.median, borderColor:'#287746', pointRadius:0, tension:.18, borderWidth:2.4 },
-            { label:'Median peak', data:r.series.peakMarker, showLine:false, pointRadius:9, pointHoverRadius:9, pointStyle:'crossRot', borderColor:'#287746', backgroundColor:'#287746', borderWidth:3 },
-            { label:'Current elevation', data:r.series.labels.map((_, i) => i === r.series.currentIndex ? Number(r.currentElevation) : null), showLine:false, pointRadius:7, pointHoverRadius:8, pointBackgroundColor:'#b65a16', pointBorderColor:'#fff2d8', pointBorderWidth:2, borderColor:'#b65a16', backgroundColor:'#b65a16' }
+            { label:'Median peak', data:r.series.peakMarker, showLine:false, pointRadius:9, pointHoverRadius:9, pointStyle:'crossRot', borderColor:'#000000', backgroundColor:'#000000', borderWidth:3 },
+            { label:'Current elevation', data:r.series.labels.map((_, i) => i === r.series.currentIndex ? Number(r.currentElevation) : null), showLine:false, pointRadius:7, pointHoverRadius:8, pointBackgroundColor:'#f97316', pointBorderColor:'#f97316', pointBorderWidth:2, borderColor:'#f97316', backgroundColor:'#f97316' }
           );
           return bandDatasets;
         })()
