@@ -404,7 +404,7 @@ body{background:#f6f5f0;font-family:Arial,Helvetica,sans-serif;color:var(--text)
 .storage-breakdown-stats .storage-pill .sub {margin:0;line-height:1.45;}
 </style>
 <style>
-.snow-grid .snow-summary{display:none}.snow-grid .awdb-shell{height:460px;overflow:hidden}.snow-grid .awdb-shell iframe{width:640px;height:1100px;left:0;top:0;transform-origin:top left;transform:scale(var(--swe-scale,1)) translateY(-425px);border:0}.snow-grid .awdb-footer{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:6px;padding:9px;background:white}.snow-grid .awdb-footer .tiny{display:none}.swe-toggle{border:1px solid #ccd5d1;background:#fff;color:#53635e;border-radius:5px;padding:5px 9px;font-size:12px;cursor:pointer}.swe-toggle[aria-pressed=true]{background:#dce8e3;border-color:#819d91;color:#243b34}.snow-grid .awdb-footer a{margin-left:auto;font-size:12px}
+.snow-grid .snow-summary{display:none}.snow-grid .awdb-shell{height:380px;overflow:hidden}.snow-grid .awdb-shell iframe{width:640px;height:1100px;left:0;top:0;transform-origin:top left;transform:scale(var(--swe-scale,1)) translateY(-425px);border:0}.snow-grid .awdb-footer{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:6px;padding:9px;background:white}.snow-grid .awdb-footer .tiny{display:none}.swe-toggle{border:1px solid #ccd5d1;background:#fff;color:#53635e;border-radius:5px;padding:5px 9px;font-size:12px;cursor:pointer}.swe-toggle[aria-pressed=true]{background:#dce8e3;border-color:#819d91;color:#243b34}.snow-grid .awdb-footer a{margin-left:auto;font-size:12px}
 </style></head>
 <body>
 <nav class="navbar navbar-expand-lg sticky-top">
@@ -449,7 +449,7 @@ body{background:#f6f5f0;font-family:Arial,Helvetica,sans-serif;color:var(--text)
 </div>
 </div>
 <div class="awdb-shell">
-<iframe src="https://nwcc-apps.sc.egov.usda.gov/awdb/basin-plots/POR/WTEQ/assocHUC6/101800_North_Platte.html?activeOnly=false&amp;greyStats=false&amp;hideAnno=true&amp;hideControls=true&amp;showTitle=true&amp;showYears=2027" scrolling="no" title="North Platte AWDB plot"></iframe>
+<iframe src="https://nwcc-apps.sc.egov.usda.gov/awdb/basin-plots/POR/WTEQ/assocHUC6/101800_North_Platte.html?activeOnly=true&amp;greyStats=true&amp;hideAnno=false&amp;hideControls=true&amp;showTitle=true&amp;showYears=2027" scrolling="no" title="North Platte AWDB plot"></iframe>
 </div>
 <div class="awdb-footer"><div class="tiny">North Platte AWDB basin plot.</div><a class="source-link" href="https://nwcc-apps.sc.egov.usda.gov/awdb/basin-plots/POR/WTEQ/assocHUC6/101800_North_Platte.html?showYears=2027" target="_blank">Open full plot</a></div>
 </div>
@@ -469,7 +469,7 @@ body{background:#f6f5f0;font-family:Arial,Helvetica,sans-serif;color:var(--text)
 </div>
 </div>
 <div class="awdb-shell">
-<iframe src="https://nwcc-apps.sc.egov.usda.gov/awdb/basin-plots/POR/WTEQ/assocHUC6/101900_South_Platte.html?activeOnly=false&amp;greyStats=false&amp;hideAnno=true&amp;hideControls=true&amp;showTitle=true&amp;showYears=2027" scrolling="no" title="South Platte AWDB plot"></iframe>
+<iframe src="https://nwcc-apps.sc.egov.usda.gov/awdb/basin-plots/POR/WTEQ/assocHUC6/101900_South_Platte.html?activeOnly=true&amp;greyStats=true&amp;hideAnno=false&amp;hideControls=true&amp;showTitle=true&amp;showYears=2027" scrolling="no" title="South Platte AWDB plot"></iframe>
 </div>
 <div class="awdb-footer"><div class="tiny">South Platte AWDB basin plot.</div><a class="source-link" href="https://nwcc-apps.sc.egov.usda.gov/awdb/basin-plots/POR/WTEQ/assocHUC6/101900_South_Platte.html?showYears=2027" target="_blank">Open full plot</a></div>
 </div>
@@ -2786,9 +2786,9 @@ function run(){configs.forEach(refresh)};document.querySelectorAll('iframe[title
 })();
 </script>
 <script>
-(()=>{const options=[['Add Title','showTitle',false],['Active Only','activeOnly',false],['Gray Stats','greyStats',false],['Annotations','hideAnno',true]];document.querySelectorAll('.snow-grid .plot-card').forEach(card=>{const frame=card.querySelector('iframe'),footer=card.querySelector('.awdb-footer'),link=footer.querySelector('a');options.forEach(([label,key,invert])=>{const button=document.createElement('button');button.type='button';button.className='swe-toggle';button.textContent=label;const state=()=>{const value=new URL(frame.src).searchParams.get(key)==='true';return invert?!value:value};button.setAttribute('aria-pressed',String(state()));button.addEventListener('click',()=>{const next=!state(),url=new URL(frame.src);url.searchParams.set(key,String(invert?!next:next));frame.src=url.href;link.href=url.href;button.setAttribute('aria-pressed',String(next))});footer.insertBefore(button,link)});});})();
+(()=>{const options=[['Add Title','showTitle',false],['Active Only','activeOnly',false],['Gray Stats','greyStats',false],['Annotations','hideAnno',true]];document.querySelectorAll('.snow-grid .plot-card').forEach(card=>{const frame=card.querySelector('iframe'),footer=card.querySelector('.awdb-footer'),link=footer.querySelector('a');link.href=frame.src;options.forEach(([label,key,invert])=>{const button=document.createElement('button');button.type='button';button.className='swe-toggle';button.textContent=label;const state=()=>{const value=new URL(frame.src).searchParams.get(key)==='true';return invert?!value:value};button.setAttribute('aria-pressed',String(state()));button.addEventListener('click',()=>{const next=!state(),url=new URL(frame.src);url.searchParams.set(key,String(invert?!next:next));frame.src=url.href;link.href=url.href;button.setAttribute('aria-pressed',String(next))});footer.insertBefore(button,link)});});})();
 </script><script>
-(()=>{for(const shell of document.querySelectorAll('.snow-grid .awdb-shell')){const resize=()=>{const scale=shell.clientWidth/640;if(scale>0){shell.style.setProperty('--swe-scale',scale);shell.style.height=(460*scale)+'px';}};resize();if(window.ResizeObserver)new ResizeObserver(resize).observe(shell);else window.addEventListener('resize',resize);}})();
+(()=>{for(const shell of document.querySelectorAll('.snow-grid .awdb-shell')){const resize=()=>{const scale=shell.clientWidth/640;if(scale>0){shell.style.setProperty('--swe-scale',scale);shell.style.height=(380*scale)+'px';}};resize();if(window.ResizeObserver)new ResizeObserver(resize).observe(shell);else window.addEventListener('resize',resize);}})();
 </script>
 </body>
 </html>
