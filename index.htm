@@ -436,7 +436,7 @@ body.app-nav-open .app-sidebar{display:block}
 .app-nav a[aria-current=location]::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:1px;background:var(--app-accent)}
 .app-nav-backdrop:not([hidden]){display:block;position:fixed;inset:var(--app-header-h) 0 0;background:#20334460;z-index:1020}
 #dashboard-main{width:100%;max-width:1680px;margin:0 auto;padding:21px clamp(16px,2vw,32px) 36px!important;min-width:0}
-@media(min-width:1280px){body.app-nav-open #dashboard-main{width:calc(100% - var(--app-sidebar-w));margin-left:max(var(--app-sidebar-w),calc((100% - 1680px + var(--app-sidebar-w))/2));margin-right:auto}.app-nav-backdrop{display:none!important}}
+@media(min-width:1280px){body.app-nav-open #dashboard-main{width:calc(100% - var(--app-sidebar-w));margin-left:max(var(--app-sidebar-w),calc((100% - 1720px + var(--app-sidebar-w))/2));margin-right:auto}.app-nav-backdrop{display:none!important}}
 #dashboard-main>section{min-width:0}
 #dashboard-main>section.glass,#dashboard-main>section.row>div>.glass{padding:clamp(15px,1.6vw,24px)!important;margin-bottom:20px!important}
 #dashboard-main .glass{background:#fff;border:1px solid var(--line);border-radius:var(--app-radius);box-shadow:none}
@@ -494,29 +494,297 @@ body.app-nav-open .app-sidebar{display:block}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 </style>
 
+<style id="app-refinement-v185">
+:root{--bg:#eff3f5;--bg2:#e8edf0;--panel:#fff;--panel2:#f6f8fa;--line:#d7e0e6;--muted:#526875;--app-ink:#203d4e;--app-accent:#166f95;--app-active:#e9f2f7;--app-header-h:58px;--app-sidebar-w:222px;--app-radius:7px}
+body{background:var(--bg)!important;color:#263b48}
+.app-header{background:#1c394b;border-bottom-color:#183345;box-shadow:0 1px 2px #1a354319}
+.app-header-inner{gap:15px}
+.app-brand{font-size:clamp(16px,1.45vw,19px);font-weight:630;letter-spacing:-.02em}
+.app-nav-toggle{border-color:#ffffff38;min-height:34px;padding:6px 11px}
+.app-sidebar{padding:14px 12px;background:#fff;scrollbar-width:thin}
+.app-nav{gap:12px}
+.app-nav-group{display:flex;flex-direction:column;gap:2px;padding-bottom:10px;border-bottom:1px solid #e5ebef}
+.app-nav-group:last-child{padding-bottom:0;border:0}
+.app-nav-label{font-size:11px;color:#6b7d88;font-weight:650;padding:4px 11px 5px;line-height:1.35}
+.app-nav a{padding:8px 11px;min-height:35px;font-size:13px;font-weight:500;border-radius:4px;line-height:1.4}
+.app-nav a[aria-current=location]{color:#165b7c;background:#e9f2f7;font-weight:650}
+.app-nav a[aria-current=location]::before{top:7px;bottom:7px;background:#277c9f}
+#dashboard-main{max-width:1720px;padding:25px clamp(16px,2.35vw,36px) 40px!important}
+#dashboard-main>section.glass,#dashboard-main>section.hero{padding:clamp(18px,1.8vw,26px)!important;margin-bottom:25px!important;border:1px solid #d9e1e6!important;border-radius:8px!important;box-shadow:0 1px 3px #1f3a4c05!important}
+#dashboard-main>section.row>div>.glass{padding:clamp(18px,1.8vw,26px)!important}
+#dashboard-main .section-title,#dashboard-main .app-section-header{border-bottom-color:#dce5ea;padding-bottom:15px;margin-bottom:19px!important}
+#dashboard-main .section-title h2,#dashboard-main>section#mac-outlook>h2,#dashboard-main>section#canal-diversions>div>h2{font-family:inherit;font-size:clamp(20px,1.8vw,25px);font-weight:650;letter-spacing:-.023em;line-height:1.22;color:#203d4e}
+#dashboard-main .app-section-header h1{font-size:clamp(22px,1.9vw,27px)!important;line-height:1.2}
+#dashboard-main .app-section-header p{margin-top:5px;color:#647682}
+#dashboard-main h3,#dashboard-main h4{font-weight:620;letter-spacing:-.008em}
+#dashboard-main .section-title .tiny,#dashboard-main small{font-size:12px}
+#dashboard-main .hero-gallery{gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#dashboard-main .hero-video-card{padding:13px!important;border-color:#d7e0e6;background:#fff}
+#dashboard-main .app-camera-heading .fw-semibold{font-size:15px;font-weight:650;color:#304b5d}
+#dashboard-main .hv-image{display:block;border-radius:4px;background:#eaf0f3}
+#dashboard-main .hv-status{font-size:12px;line-height:1.4}
+#dashboard-main .snow-grid,#dashboard-main .res-grid,#dashboard-main #reservoirCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#dashboard-main .plot-card,#dashboard-main .map-card,#dashboard-main .iframe-card,#dashboard-main .mac-panel{border-color:#d9e2e8;border-radius:7px}
+#dashboard-main .snow-summary{background:#fff;padding:15px}
+#dashboard-main .snow-summary h3{font-size:16px}
+#dashboard-main .metric,#dashboard-main .summary-card .metric,#dashboard-main .storage-pill{background:#f6f8fa;border-color:#e1e7eb;border-radius:5px}
+#dashboard-main .summary-card .metric{padding:10px}
+#dashboard-main .summary-card .metric .label{font-size:11.5px;line-height:1.35;min-height:2.3em}
+#dashboard-main .metric .value,#dashboard-main .storage-pill .value,#dashboard-main .co-number{font-weight:650;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#dashboard-main .chip{color:#5c6f7c;background:transparent;border-color:#dce4e9;border-radius:4px;font-size:11px;font-weight:500}
+#dashboard-main .snow-grid .awdb-footer{background:#fff;border-top:1px solid #dce5eb;padding:9px 10px}
+#dashboard-main .swe-toggle{font-size:11.5px;line-height:1.3;padding:6px 9px}
+#dashboard-main .swe-toggle[aria-pressed=true]{background:#e4f0f6;border-color:#8eb8cd;color:#185775}
+#dashboard-main .storage-breakdown-wrap{grid-template-columns:minmax(250px,32%) minmax(0,1fr);gap:20px;align-items:stretch}
+#dashboard-main .storage-breakdown-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#dashboard-main .storage-breakdown-stats .storage-pill{display:flex;flex-direction:column;gap:5px;min-height:108px;padding:13px;background:white}
+#dashboard-main .storage-pill .label{font-size:12px;line-height:1.45}
+#dashboard-main .storage-pill .value{font-size:clamp(17px,1.9vw,27px);line-height:1.2;overflow-wrap:anywhere}
+#dashboard-main .storage-pill .sub{font-size:11px;margin-top:auto}
+#dashboard-main .teacup-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px}
+#dashboard-main #inlandTeacupGrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+#dashboard-main .teacup-card{background:#fff;padding:11px 6px!important;border-color:#dce4e9;border-radius:6px}
+#dashboard-main .teacup-name{font-size:13px;line-height:1.3;color:#354f5d;font-weight:650}
+#dashboard-main .teacup-pct{font-size:14px;font-weight:650}
+#dashboard-main .teacup-meta,#dashboard-main .teacup-storage{line-height:1.35;font-size:11px}
+#dashboard-main .res-card{container-type:inline-size;padding:15px;min-width:0}
+#dashboard-main .res-card h3{font-size:16px}
+#dashboard-main #reservoirCards .lake-stats-grid{gap:7px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#dashboard-main .res-card .summary-card .metric .value{font-size:clamp(14px,1.4vw,20px);overflow-wrap:anywhere}
+@container (max-width:560px){#dashboard-main #reservoirCards .lake-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#dashboard-main .chart-box.reservoir-chart{height:clamp(300px,28vw,410px)}
+/* Satellite product selectors and controls remain in the same location. */
+#basin-remote .rs-tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:7px;background:#f2f5f7;border:1px solid #dbe4e9;border-radius:6px}
+#dashboard-main #basin-remote .rs-tools button{flex:1 1 120px;min-height:34px;font-size:12px;font-weight:550;color:#496270;background:#fff;border:1px solid #d5dfe6;border-radius:4px;padding:7px 12px}
+#dashboard-main #basin-remote .rs-tools button.active{background:#1c698e;border-color:#1c698e;color:#fff;font-weight:650}
+#dashboard-main #basin-remote .rs-tools button:hover:not(.active){background:#e9f2f7;color:#185775;border-color:#a9bfcb}
+#dashboard-main #rs-map,#dashboard-main #co-diversion-map{border-radius:6px!important;border-color:#d4dfe6!important}
+#dashboard-main .rs-time{gap:9px 12px}
+#dashboard-main .rs-time button{font-size:12px;padding:7px 10px}
+#dashboard-main .rs-time strong{font-size:13px;font-weight:650}
+#dashboard-main .co-metrics{gap:10px}
+#dashboard-main #colorado-imports .co-metric{background:#f7f9fa;border-color:#dce5eb;padding:13px}
+#dashboard-main #colorado-imports .co-metric .co-number{font-size:clamp(19px,2vw,25px)}
+/* Data tables retain column order, units and original content. */
+#dashboard-main .table-responsive{border:1px solid #dce4e9;border-radius:6px;overflow-x:auto}
+#dashboard-main .table-responsive>table{margin-bottom:0!important}
+#dashboard-main table th{background:#edf2f5;color:#455e6d;font-size:11.5px;font-weight:650;white-space:nowrap;letter-spacing:0}
+#dashboard-main table td,#dashboard-main table th{padding:9px 10px;font-variant-numeric:tabular-nums}
+#dashboard-main table td{vertical-align:middle}
+#dashboard-main #gageTable tbody tr:nth-child(even),#dashboard-main #coDiversionTable tbody tr:nth-child(even){background:#f7f9fa}
+#dashboard-main #gageTable td:nth-child(n+3):nth-child(-n+6),#dashboard-main #gageTable th:nth-child(n+3):nth-child(-n+6),#dashboard-main #coDiversionTable td:nth-child(4),#dashboard-main #coDiversionTable td:nth-child(5),#dashboard-main #coDiversionTable td:nth-child(n+8),#dashboard-main #coDiversionTable th:nth-child(4),#dashboard-main #coDiversionTable th:nth-child(5),#dashboard-main #coDiversionTable th:nth-child(n+8){text-align:right;white-space:nowrap}
+#dashboard-main #gageTable td:nth-child(2){min-width:180px}
+#dashboard-main #coDiversionTable td:first-child{min-width:135px}
+#dashboard-main .table-responsive tbody tr:hover{background:#eaf3f8!important}
+#dashboard-main .canal-row{padding:5px 0;border-bottom:1px solid #edf1f4;margin:3px 0!important;font-size:12px}
+#dashboard-main .canal-track{height:11px;border-radius:3px}
+#dashboard-main .prrip-compact{background:#f6f8fa}
+#dashboard-main .prrip-narrative{background:#fff}
+#dashboard-main .protected-flow-row{border-radius:5px}
+.dashboard-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.dashboard-filter-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.reservoir-filter-tools{margin-left:auto}
+.dashboard-table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+#dashboard-main .dashboard-filter-input{font:inherit;font-size:12px;line-height:1.4;padding:7px 10px;border:1px solid #cbd8e0;border-radius:5px;background:#fff;min-height:33px;max-width:100%;width:200px;color:#304957}
+#dashboard-main .dashboard-filter-input::placeholder{color:#788994}
+#dashboard-main .dashboard-filter-input:focus{border-color:#78a8c2;outline:2px solid #d4e9f3;outline-offset:1px}
+.dashboard-filter-count{font-size:11px;color:#647987;white-space:nowrap}
+.dashboard-filter-count[hidden]{display:none!important}
+.dashboard-filter-hidden{display:none!important}
+#dashboard-main .dashboard-export{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #c3d3de;border-radius:5px;color:#375a6e;font:inherit;font-size:12px;font-weight:600;min-height:33px;padding:6px 11px;cursor:pointer}
+#dashboard-main .dashboard-export:hover:not(:disabled){background:#e8f2f7;color:#1c5979;border-color:#94b7c9}
+#dashboard-main .dashboard-export:disabled{opacity:.45;cursor:default}
+.dashboard-download-icon{font-size:17px;line-height:1}
+#dashboard-main .dashboard-empty-result{background:#f8fafb;color:#637886;padding:13px;border:1px solid #e0e7ec;border-radius:5px;font-size:12px}
+.dashboard-empty-result[hidden]{display:none!important}
+@media(max-width:1150px){
+ #dashboard-main .snow-grid,#dashboard-main .res-grid,#dashboard-main #reservoirCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #dashboard-main #reservoirCards .lake-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:850px){
+ #dashboard-main .snow-grid,#dashboard-main .res-grid,#dashboard-main #reservoirCards{grid-template-columns:minmax(0,1fr)}
+ #dashboard-main .storage-breakdown-wrap{grid-template-columns:minmax(0,1fr)}
+ #dashboard-main .storage-breakdown-chart{height:250px}
+ .reservoir-filter-tools{margin-left:0}
+}
+@media(max-width:700px){
+ :root{--app-sidebar-w:min(280px,85vw)}
+ #dashboard-main{padding:13px 10px 24px!important}
+ #dashboard-main>section.glass,#dashboard-main>section.hero,#dashboard-main>section.row>div>.glass{padding:12px!important;margin-bottom:17px!important}
+ #dashboard-main .hero-gallery{grid-template-columns:minmax(0,1fr)}
+ #dashboard-main .teacup-row,#dashboard-main #inlandTeacupGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #dashboard-main .storage-breakdown-stats{gap:8px}
+ #dashboard-main .storage-breakdown-stats .storage-pill{padding:10px}
+ #dashboard-main .summary-card .metric{padding:8px}
+ #dashboard-main .canal-row{grid-template-columns:minmax(105px,2fr) minmax(40px,1fr) 66px;gap:7px}
+ .dashboard-table-toolbar{gap:7px}
+ #dashboard-main .dashboard-filter-input{width:min(185px,55vw)}
+}
+@media print{
+ .app-header,.app-sidebar,.app-nav-backdrop,.dashboard-table-toolbar,.reservoir-filter-tools{display:none!important}
+ #dashboard-main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ #dashboard-main .dashboard-filter-hidden{display:revert!important}
+}
+</style>
+<style id="app-display-modes-v186">
+/* More distinct headings in the existing navigation rail. */
+.app-sidebar .app-nav-group{gap:3px;padding-bottom:12px;border-bottom:1px solid #d9e2e8}
+.app-sidebar .app-nav-group:last-child{padding-bottom:0;border-bottom:0}
+.app-sidebar .app-nav-label{margin:0 0 5px;padding:10px 11px;border-radius:4px;border:0;background:#24485e;color:#fff;font-family:inherit;font-size:15px;font-weight:740;letter-spacing:.005em;line-height:1.3}
+.app-sidebar .app-nav a{margin-left:8px;padding-left:11px}
+.app-header-inner{gap:15px}
+.app-brand{flex:1 1 auto;min-width:0}
+.app-layout-switch{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.app-layout-switch label{font-size:12px;color:#c9dce7;font-weight:550;white-space:nowrap}
+#app-display-mode{font:inherit;font-size:12px;font-weight:600;color:#fff;background:#29495d;border:1px solid #6c899a;border-radius:5px;padding:6px 9px;min-height:34px;min-width:94px;cursor:pointer;color-scheme:dark}
+#app-display-mode:hover,#app-display-mode:focus{border-color:#b1ccdb;background:#34576b}
+#app-display-mode option{color:#203b4c;background:#fff}
+.app-header #app-display-mode:focus-visible{outline:2px solid #cae7f9;outline-offset:2px}
+/* Auto detects the viewport width. Manual narrow modes center the same
+   dashboard at device-appropriate widths and apply the corresponding layout rules,
+   even when the physical browser viewport is wide. */
+body[data-layout="tablet"]{--app-sidebar-w:min(280px,85vw);--manual-page-width:960px}
+body[data-layout="mobile"]{--app-sidebar-w:min(280px,85vw);--manual-page-width:480px}
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main{
+  width:100%!important;max-width:var(--manual-page-width)!important;margin-left:auto!important;margin-right:auto!important;
+  padding:18px 14px 28px!important;min-width:0
+}
+body:is([data-layout="tablet"],[data-layout="mobile"]) .app-nav-backdrop:not([hidden]){display:block!important}
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main>section.glass,
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main>section.hero,
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main>section.row>div>.glass{
+  padding:16px!important;margin-bottom:18px!important
+}
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main .snow-grid,
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main .res-grid,
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main #reservoirCards{
+  grid-template-columns:minmax(0,1fr)!important;gap:12px
+}
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main #reservoirCards .lake-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main .storage-breakdown-wrap{grid-template-columns:1fr!important;gap:12px}
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main .storage-breakdown-chart{height:260px;min-height:240px}
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main .storage-breakdown-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main #mac-outlook .row.g-3>.col-lg-8,
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main #mac-outlook .row.g-3>.col-lg-4,
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main>section.row>div.col-lg-6{
+  width:100%!important;flex:0 0 100%!important;max-width:100%!important;min-width:0
+}
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main .prrip-bottom-grid{grid-template-columns:1fr!important}
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main .reservoir-filter-tools{margin-left:0}
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main .chart-box.reservoir-chart{height:320px!important}
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main .rs-tools button{flex:1 1 130px}
+body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main .rs-time{gap:9px}
+body[data-layout="tablet"] #dashboard-main .teacup-row,
+body[data-layout="tablet"] #dashboard-main #inlandTeacupGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))!important}
+body[data-layout="tablet"] #dashboard-main .hero-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-layout="tablet"] #dashboard-main .prrip-top-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body[data-layout="tablet"] #dashboard-main #rs-map,
+body[data-layout="tablet"] #dashboard-main #co-diversion-map{height:470px!important;min-height:0!important}
+body[data-layout="tablet"] #dashboard-main #colorado-imports .co-metrics{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+body[data-layout="mobile"] #dashboard-main{padding:12px 10px 24px!important}
+body[data-layout="mobile"] #dashboard-main>section.glass,
+body[data-layout="mobile"] #dashboard-main>section.hero,
+body[data-layout="mobile"] #dashboard-main>section.row>div>.glass{padding:12px!important}
+body[data-layout="mobile"] #dashboard-main .section-title,
+body[data-layout="mobile"] #dashboard-main .app-section-header{padding-bottom:11px;margin-bottom:13px!important}
+body[data-layout="mobile"] #dashboard-main .section-title h2,
+body[data-layout="mobile"] #dashboard-main>section#mac-outlook>h2,
+body[data-layout="mobile"] #dashboard-main>section#canal-diversions>div>h2{font-size:21px!important}
+body[data-layout="mobile"] #dashboard-main .app-section-header h1{font-size:22px!important}
+body[data-layout="mobile"] #dashboard-main .hero-gallery{grid-template-columns:minmax(0,1fr)!important;gap:11px}
+body[data-layout="mobile"] #dashboard-main .app-camera-toolbar{width:100%;flex-wrap:wrap}
+body[data-layout="mobile"] #dashboard-main .teacup-row,
+body[data-layout="mobile"] #dashboard-main #inlandTeacupGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+body[data-layout="mobile"] #dashboard-main .teacup-svg{max-width:100px}
+body[data-layout="mobile"] #dashboard-main .co-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+body[data-layout="mobile"] #dashboard-main #colorado-imports .co-metric{padding:10px}
+body[data-layout="mobile"] #dashboard-main #colorado-imports .co-metric .co-number{font-size:19px!important;overflow-wrap:anywhere}
+body[data-layout="mobile"] #dashboard-main .prrip-top-grid{grid-template-columns:1fr!important}
+body[data-layout="mobile"] #dashboard-main #rs-map,
+body[data-layout="mobile"] #dashboard-main #co-diversion-map{height:clamp(290px,60vh,390px)!important;min-height:0!important}
+body[data-layout="mobile"] #dashboard-main .rs-tools{gap:5px;padding:5px}
+body[data-layout="mobile"] #dashboard-main .rs-tools button{flex:1 1 105px!important;white-space:normal;line-height:1.2;padding:7px 6px!important;min-height:38px}
+body[data-layout="mobile"] #dashboard-main .rs-time input[type=range]{min-width:88px}
+body[data-layout="mobile"] #dashboard-main .rs-time{font-size:12px;gap:7px 8px}
+body[data-layout="mobile"] #dashboard-main .summary-card .metric{padding:8px}
+body[data-layout="mobile"] #dashboard-main .storage-breakdown-stats .storage-pill{padding:10px;min-height:98px}
+body[data-layout="mobile"] #dashboard-main .storage-pill .value{font-size:20px}
+body[data-layout="mobile"] #dashboard-main .res-card{padding:11px}
+body[data-layout="mobile"] #dashboard-main .chart-box.reservoir-chart{height:300px!important}
+body[data-layout="mobile"] #dashboard-main #mac-outlook .mac-panel{padding:11px;min-width:0}
+body[data-layout="mobile"] #dashboard-main #mac-outlook .mac-panel .mac-chart{height:300px!important}
+body[data-layout="mobile"] #dashboard-main .canal-row{grid-template-columns:minmax(90px,2fr) minmax(40px,1fr) 62px;gap:6px}
+body[data-layout="mobile"] #dashboard-main .dashboard-filter-input{width:min(180px,100%);max-width:100%}
+body[data-layout="mobile"] #dashboard-main .table-responsive{max-width:100%;overflow-x:auto}
+body[data-layout="mobile"] #dashboard-main table td,
+body[data-layout="mobile"] #dashboard-main table th{padding:7px 8px}
+@media(max-width:720px){
+ .app-header-inner{gap:8px;padding:0 10px}
+ .app-brand{font-size:15px;line-height:1.2}
+ .app-layout-switch{gap:5px}
+ .app-layout-switch label{display:none}
+ #app-display-mode{min-width:78px;padding:6px 5px;font-size:12px}
+ .app-sidebar .app-nav-label{font-size:15px}
+ body[data-layout="tablet"] #dashboard-main .hero-gallery,
+ body[data-layout="tablet"] #dashboard-main .prrip-top-grid{grid-template-columns:minmax(0,1fr)!important}
+ body[data-layout="tablet"] #dashboard-main #rs-map,
+ body[data-layout="tablet"] #dashboard-main #co-diversion-map{height:390px!important}
+}
+@media(max-width:430px){
+ .app-nav-toggle{padding:7px 8px;min-height:34px}
+ .app-nav-toggle>span:last-child{display:none}
+ .app-brand{font-size:14px}
+ .app-header-inner{gap:7px;padding:0 8px}
+ #app-display-mode{min-width:78px}
+}
+@media print{
+ body:is([data-layout="tablet"],[data-layout="mobile"]) #dashboard-main{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
+}
+</style>
 </head>
 <body>
 <a class="app-skip" href="#dashboard-main">Skip to dashboard</a>
 <header class="app-header">
   <div class="app-header-inner">
-    <button type="button" id="app-nav-toggle" class="app-nav-toggle" aria-controls="app-sections" aria-expanded="false"><span class="app-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span>Sections</span></button>
+    <button type="button" id="app-nav-toggle" class="app-nav-toggle" aria-label="Dashboard sections" aria-controls="app-sections" aria-expanded="false"><span class="app-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span>Sections</span></button>
     <a class="app-brand" href="#river-imagery">Platte River Water Dashboard</a>
+    <div class="app-layout-switch">
+      <label for="app-display-mode">Layout</label>
+      <select id="app-display-mode" aria-label="Dashboard display mode" title="Choose a display layout">
+        <option value="auto" selected>Auto</option>
+        <option value="desktop">Desktop</option>
+        <option value="tablet">Tablet</option>
+        <option value="mobile">Mobile</option>
+      </select>
+    </div>
   </div>
 </header>
 <aside class="app-sidebar" id="app-sections" aria-label="Dashboard sections">
   <nav class="app-nav" aria-label="Sections">
-    <a href="#river-imagery">River imagery</a>
-    <a href="#snowpack">Snowpack</a>
-    <a href="#basin-remote">Satellite imagery</a>
-    <a href="#reservoirs">Reservoir storage</a>
-    <a href="#reservoir-conditions">Reservoir conditions</a>
-    <a href="#mac-outlook">Lake McConaughy outlook</a>
-    <a href="#canal-diversions">Canal diversions</a>
-    <a href="#colorado-imports">Transmountain diversions</a>
-    <a href="#gages">Stream gages</a>
-    <a href="#prripHydrologySection">PRRIP hydrology</a>
-    <a href="#evapotranspiration">Evapotranspiration</a>
-    <a href="#drought">Drought monitor</a>
+    <div class="app-nav-group" role="group" aria-labelledby="app-nav-basin">
+      <h2 class="app-nav-label" id="app-nav-basin">Basin Conditions</h2>
+      <a href="#river-imagery">River imagery</a>
+      <a href="#snowpack">Snowpack</a>
+      <a href="#basin-remote">Satellite imagery</a>
+    </div>
+    <div class="app-nav-group" role="group" aria-labelledby="app-nav-supply">
+      <h2 class="app-nav-label" id="app-nav-supply">Water Supply</h2>
+      <a href="#reservoirs">Reservoir storage</a>
+      <a href="#reservoir-conditions">Reservoir conditions</a>
+      <a href="#mac-outlook">Lake McConaughy outlook</a>
+    </div>
+    <div class="app-nav-group" role="group" aria-labelledby="app-nav-operations">
+      <h2 class="app-nav-label" id="app-nav-operations">River Operations</h2>
+      <a href="#canal-diversions">Canal diversions</a>
+      <a href="#colorado-imports">Transmountain diversions</a>
+      <a href="#gages">Stream gages</a>
+      <a href="#prripHydrologySection">PRRIP hydrology</a>
+    </div>
+    <div class="app-nav-group" role="group" aria-labelledby="app-nav-climate">
+      <h2 class="app-nav-label" id="app-nav-climate">Climate</h2>
+      <a href="#evapotranspiration">Evapotranspiration</a>
+      <a href="#drought">Drought monitor</a>
+    </div>
   </nav>
 </aside>
 <div class="app-nav-backdrop" id="app-nav-backdrop" hidden></div>
@@ -714,7 +982,11 @@ window.addEventListener('pageshow',e=>{if(e.persisted)refreshCatalog();});
 
 </div>
 </div>
-<div class="d-flex flex-wrap align-items-center gap-2 mb-3"><label class="fw-semibold" for="historicalPeriod">Historical comparison period</label><select class="form-select form-select-sm w-auto" id="historicalPeriod"><option value="5">Last 5 years</option><option selected="" value="10">Last 10 years</option><option value="20">Last 20 years</option><option value="all">All years</option></select><span class="tiny" id="historicalPeriodNote"></span></div>
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3"><label class="fw-semibold" for="historicalPeriod">Historical comparison period</label><select class="form-select form-select-sm w-auto" id="historicalPeriod"><option value="5">Last 5 years</option><option selected="" value="10">Last 10 years</option><option value="20">Last 20 years</option><option value="all">All years</option></select><span class="tiny" id="historicalPeriodNote"></span><div class="dashboard-filter-tools reservoir-filter-tools">
+  <label class="dashboard-sr-only" for="reservoir-filter">Filter reservoir condition figures by reservoir name</label>
+  <input id="reservoir-filter" class="dashboard-filter-input" type="search" placeholder="Search reservoirs" autocomplete="off" aria-controls="reservoirCards">
+  <span class="dashboard-filter-count" id="reservoir-filter-count" aria-live="polite" hidden></span>
+</div></div>
 <div class="res-grid" id="reservoirCards"></div>
 </section>
 <section class="glass p-3 p-lg-4 mb-4" id="mac-outlook"><style>#mac-outlook .mac-panel{border:1px solid #b7c5ce55;border-radius:12px;padding:18px;height:100%;}#mac-outlook h4{font-size:1.05rem;font-weight:650;margin-bottom:5px}#mac-outlook .mac-chart{height:300px}#mac-outlook .mac-note{font-size:.8rem;opacity:.8}#mac-outlook details{margin-top:16px;border-top:1px solid #b7c5ce55;padding-top:12px}#mac-outlook summary{cursor:pointer;font-weight:600}#mac-observed{font-size:.9rem;line-height:1.8;border-bottom:1px solid #b7c5ce55;padding-bottom:12px}</style><h2>Lake McConaughy | Water Supply Outlook</h2><div id="mac-freshness" style="font-size:11px;color:#68737b;margin-bottom:6px" role="status"></div><div class="mb-3" hidden="" id="mac-observed" style="display:none!important"></div><style>.mac-left-stack{display:flex;flex-direction:column;gap:12px}#mac-outlook .mac-left-stack>.mac-panel{height:auto;min-height:0;min-width:0}#mac-outlook .mac-peak-legend{max-width:100%;min-width:0;overflow-x:auto;padding:5px 0 4px;scrollbar-width:thin}
@@ -757,7 +1029,15 @@ button.addEventListener('click',refresh);refresh();})();
 <div class="mb-3"><div class="co-metrics" id="co-groups"></div><h3 class="h6">Diversion routes &amp; C-BT infrastructure</h3><div id="co-diversion-map" style="height:550px;border-radius:8px;background:#dce4e9"></div>
 <div class="co-route-legend"><span><i style="background:#0077e5"></i> Active diversion (cfs)</span><span><i style="background:#64748b"></i> Confirmed zero</span><span><i style="background:#b65b2c"></i> Canal / ditch</span><span><i style="background:#9a5ac8"></i> Tunnel</span><span><i style="background:#176f5b"></i> Pipeline / conduit</span><span><i style="background:#4d7496"></i> Reservoir / facility</span><span><i style="background:#a45d50"></i> Continental Divide (approx.)</span></div>
 <div hidden id="co-receiving-status" class="co-note">Loading receiving reservoir polygons…</div><div hidden id="co-map-status" class="co-note" aria-live="polite"></div><div hidden id="co-route-status" class="co-note" aria-live="polite">Loading mapped C-BT infrastructure…</div>
-</div><div class="table-responsive"><table class="table table-darkish align-middle"><thead><tr><th>Diversion</th><th>Source basin</th><th>WDID</th><th title="Historical annual averages from Open Water Foundation; not current-year estimates">Historical avg (AF/yr)</th><th>Latest (cfs)</th><th>Observation (MT)</th><th>Flow status</th><th>Yesterday (AF)</th><th>30 days (AF)</th><th>WY (AF)</th></tr></thead><tbody id="co-import-rows"></tbody></table></div>
+</div><div class="dashboard-table-toolbar">
+  <div class="dashboard-filter-tools">
+    <label class="dashboard-sr-only" for="diversion-filter">Filter transmountain diversion table</label>
+    <input id="diversion-filter" class="dashboard-filter-input" type="search" placeholder="Search diversions" autocomplete="off" aria-controls="coDiversionTable">
+    <span id="diversion-filter-count" class="dashboard-filter-count" aria-live="polite" hidden></span>
+  </div>
+  <button type="button" class="dashboard-export" id="diversion-csv" title="Download displayed diversion rows as CSV" aria-label="Export displayed transmountain diversion rows as CSV" disabled><span aria-hidden="true" class="dashboard-download-icon">↓</span> CSV</button>
+</div>
+<div class="table-responsive"><table id="coDiversionTable" class="table table-darkish align-middle"><thead><tr><th>Diversion</th><th>Source basin</th><th>WDID</th><th title="Historical annual averages from Open Water Foundation; not current-year estimates">Historical avg (AF/yr)</th><th>Latest (cfs)</th><th>Observation (MT)</th><th>Flow status</th><th>Yesterday (AF)</th><th>30 days (AF)</th><th>WY (AF)</th></tr></thead><tbody id="co-import-rows"></tbody></table></div>
 <div id="co-import-status" role="status" class="co-note">Checking Colorado DWR…</div><div class="co-metric" style="margin-top:16px"><strong>Cumulative water-year diversions</strong><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><select id="co-history-select" aria-label="Diversion"></select><button type="button" id="co-history-load" class="btn btn-sm btn-outline-secondary">Load history</button></div><div id="co-history-status" class="co-note">Select a diversion to retrieve historical daily records.</div><div id="co-history-chart"></div></div>
 <script>
 (()=>{'use strict';const stations=[['ADATUNCO','Adams Tunnel','Colorado River'],['ROBTUNCO','Roberts Tunnel','Colorado River'],['GRNDRDCO','Grand River Ditch','Colorado River'],['LAPTUNCO','Laramie–Poudre Tunnel','Laramie / North Platte'],['MOFTUNCO','Moffat Tunnel','Colorado River'],['BERDITCO','Berthoud Pass Ditch','Colorado River'],[null,'Michigan Ditch','North Platte'],[null,'Boreas Pass Ditch','Colorado River'],[null,"Skyline Ditch","North Platte"],[null,"Wilson Supply Ditch","North Platte"],[null,"Deadman Ditch","North Platte"],[null,"Vidler Tunnel","Colorado River"],[null,"Straight Creek Tunnel","Colorado River"],[null,"Bob Creek Ditch","North Platte"],[null,"Cameron Pass Ditch","North Platte"],[null,"Columbine Ditch","North Platte"],[null,'Windy Gap Project','Colorado River · supporting operations']];const meta={"Columbine Ditch":['—',110],"Cameron Pass Ditch":['—',188],"Bob Creek Ditch":['—',270],"Straight Creek Tunnel":['—',299],"Vidler Tunnel":['—',524],"Deadman Ditch":['—',848],"Wilson Supply Ditch":['—',2313],"Skyline Ditch":['—',6690],'Adams Tunnel':['0404634',215155],'Roberts Tunnel':['8000653',56817],'Moffat Tunnel':['0604655',46663],'Grand River Ditch':['0304601',17384],'Laramie–Poudre Tunnel':['0304600',14519],'Michigan Ditch':['0304603',2734],'Berthoud Pass Ditch':['0704625',676],'Boreas Pass Ditch':['2304611',150],'Windy Gap Project':['—',null]};const $=id=>document.getElementById(id),btn=$('co-import-refresh'),base='https://dwr.state.co.us/rest/get/api/v2/telemetrystations/';const fmt=(v,d=0)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';const day=86400000;const dateKey=t=>new Date(t).toISOString().slice(0,10);const valid=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;const cfs=u=>/^(cfs|ft3\/s|ft\^3\/s|cubic feet per second)$/i.test(String(u||'').trim());const flow=r=>String(r.parameter||'').toUpperCase()==='DISCHRG'&&cfs(r.measUnit||r.units)&&valid(r.measValue);async function get(path,params){const u=new URL(base+path);Object.entries({...params,format:'json'}).forEach(([k,v])=>u.searchParams.set(k,v));const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(u,{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json(),a=Array.isArray(j)?j:j.ResultList||j.resultList;if(!Array.isArray(a))throw Error('Unexpected response');return a}finally{clearTimeout(t)}}
@@ -977,6 +1257,14 @@ async function refresh(){if(btn.disabled)return;btn.disabled=true;try{$('co-impo
 
 
 </div>
+</div>
+<div class="dashboard-table-toolbar">
+  <div class="dashboard-filter-tools">
+    <label class="dashboard-sr-only" for="gage-filter">Filter stream gage table</label>
+    <input id="gage-filter" class="dashboard-filter-input" type="search" placeholder="Search gages" autocomplete="off" aria-controls="gageTable">
+    <span id="gage-filter-count" class="dashboard-filter-count" aria-live="polite" hidden></span>
+  </div>
+  <button type="button" class="dashboard-export" id="gage-csv" title="Download displayed gage rows as CSV" aria-label="Export displayed stream gage rows as CSV" disabled><span aria-hidden="true" class="dashboard-download-icon">↓</span> CSV</button>
 </div>
 <div class="table-responsive mb-4">
 <table class="table table-darkish align-middle mb-0" id="gageTable">
@@ -2893,12 +3181,28 @@ function run(){configs.forEach(refresh)};document.querySelectorAll('iframe[title
 <script id="app-navigation-v182">
 (()=>{'use strict';
  const body=document.body,button=document.getElementById('app-nav-toggle'),nav=document.getElementById('app-sections'),backdrop=document.getElementById('app-nav-backdrop');
- const wide=window.matchMedia('(min-width:1280px)');
+ const wide=window.matchMedia('(min-width:1280px)'),
+       modeSelect=document.getElementById('app-display-mode'),
+       modes=new Set(['auto','desktop','tablet','mobile']);
+ let layout='auto';
+ try{const saved=localStorage.getItem('vespr-display-mode');if(modes.has(saved))layout=saved}catch{}
+ function effectiveLayout(){
+   if(layout!=='auto')return layout;
+   const width=window.innerWidth||document.documentElement.clientWidth;
+   return width<=700?'mobile':width<=1024?'tablet':'desktop';
+ }
+ function applyLayout(){const effective=effectiveLayout();const changed=body.dataset.layout!==effective;body.dataset.layout=effective;return changed}
+ applyLayout();
+ modeSelect.value=layout;
+ function docked(){return wide.matches&&(layout==='auto'||layout==='desktop')}
  const links=[...nav.querySelectorAll('a[href^="#"]')], items=links.map(a=>({a,el:document.getElementById(a.getAttribute('href').slice(1))})).filter(x=>x.el);
- let opened=false, timer=0;
+ let opened=false, timer=0, desktopOpen=true;
+ try{desktopOpen=localStorage.getItem('vespr-sidebar')!=='closed'}catch{}
+ function openPreference(){return docked()&&desktopOpen}
+ function remember(){if(!docked())return;desktopOpen=opened;try{localStorage.setItem('vespr-sidebar',opened?'open':'closed')}catch{}}
  function setOpen(value,notify=true){
    opened=value;body.classList.toggle('app-nav-open',value);button.setAttribute('aria-expanded',String(value));nav.inert=!value;
-   backdrop.hidden=!value||wide.matches;
+   backdrop.hidden=!value||docked();
    if(notify){requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}
  }
  function markSection(){
@@ -2909,15 +3213,91 @@ function run(){configs.forEach(refresh)};document.querySelectorAll('iframe[title
    links.forEach(a=>{if(a===best?.a)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
  }
  function schedule(){if(!timer)timer=requestAnimationFrame(markSection)}
- button.addEventListener('click',()=>setOpen(!opened));
+ button.addEventListener('click',()=>{setOpen(!opened);remember()});
  backdrop.addEventListener('click',()=>{setOpen(false);button.focus()});
- nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&!wide.matches){setOpen(false);const el=document.getElementById(a.hash.slice(1));if(el){el.setAttribute('tabindex','-1');requestAnimationFrame(()=>el.focus({preventScroll:true}))}}});
+ nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&!docked()){setOpen(false);const el=document.getElementById(a.hash.slice(1));if(el){el.setAttribute('tabindex','-1');requestAnimationFrame(()=>el.focus({preventScroll:true}))}}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened){setOpen(false);button.focus()}});
- const change=()=>{setOpen(wide.matches);schedule()};if(wide.addEventListener)wide.addEventListener('change',change);else wide.addListener(change);
- window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});window.addEventListener('hashchange',schedule);
- setOpen(wide.matches,false);schedule();window.addEventListener('load',schedule,{once:true});
+ function changeMode(){
+   const next=modeSelect.value;if(!modes.has(next)||next===layout)return;
+   const current=items.find(item=>item.a.getAttribute('aria-current')==='location');
+   const preserve=current&&window.scrollY>100;
+   layout=next;applyLayout();
+   try{localStorage.setItem('vespr-display-mode',next)}catch{}
+   setOpen(openPreference(),false);
+   requestAnimationFrame(()=>{
+     window.dispatchEvent(new Event('resize'));
+     if(preserve&&current.el.scrollIntoView)current.el.scrollIntoView({block:'start',behavior:'instant'});
+     requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));schedule()})
+   });
+ }
+ modeSelect.addEventListener('change',changeMode);
+ const change=()=>{setOpen(openPreference());schedule()};if(wide.addEventListener)wide.addEventListener('change',change);else wide.addListener(change);
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{if(applyLayout())requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));schedule()},{passive:true});window.addEventListener('hashchange',schedule);
+ setOpen(openPreference(),false);schedule();window.addEventListener('load',schedule,{once:true});
 })();
 </script>
 
+<script id="dashboard-tools-v185">
+(()=>{
+ 'use strict';
+ const id=x=>document.getElementById(x);
+ const normalize=value=>String(value||'').toLocaleLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+ function matches(value,query){const text=normalize(value);return normalize(query).split(' ').filter(Boolean).every(word=>text.includes(word))}
+ function count(node,matched,total,query){
+   node.hidden=!query;
+   node.textContent=query?matched+' of '+total:'';
+ }
+ function escapeCell(value){
+   let text=String(value??'').replace(/\r?\n+/g,' ').trim();
+   // Prevent spreadsheet formula execution while preserving numeric and hyphen placeholders.
+   if(/^[=+@-]/.test(text)&&!/^[-+]?\d[\d,.]*(?:\s*(?:cfs|AF|ac-ft))?$/i.test(text)&&!/^[-]+$/.test(text))text="'"+text;
+   return '"'+text.replace(/"/g,'""')+'"';
+ }
+ function exportCsv(table,rows,filename){
+   if(!rows.length)return;
+   const header=[...table.querySelectorAll('thead th')].map(cell=>escapeCell(cell.textContent));
+   const data=rows.map(row=>[...row.cells].map(cell=>{
+     const text=cell.textContent.trim();
+     const urls=[...cell.querySelectorAll('a[href]')].map(a=>a.href).filter(Boolean);
+     return escapeCell(urls.length?text+' | '+urls.join(' | '):text);
+   }).join(','));
+   const blob=new Blob(['\uFEFF'+[header.join(','),...data].join('\r\n')],{type:'text/csv;charset=utf-8'});
+   const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=filename;document.body.append(link);
+   link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }
+ function tableTools({bodyId,tableId,inputId,countId,exportId,filename,searchColumns}){
+   const body=id(bodyId),table=id(tableId),input=id(inputId),counter=id(countId),button=id(exportId);
+   if(!body||!table||!input||!counter||!button)return;
+   let visibleRows=[];
+   function apply(){
+     const query=input.value.trim(),rows=[...body.querySelectorAll('tr')].filter(row=>row.cells.length>1);
+     visibleRows=rows.filter(row=>{
+       const searchValue=searchColumns.map(i=>{const cell=row.cells[i];return cell?cell.textContent+' '+[...cell.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).join(' '):''}).join(' ');
+       const show=!query||matches(searchValue,query);
+       row.classList.toggle('dashboard-filter-hidden',!show);return show;
+     });
+     count(counter,visibleRows.length,rows.length,query);
+     button.disabled=!visibleRows.length;
+   }
+   input.addEventListener('input',apply);
+   button.addEventListener('click',()=>{const day=new Date().toISOString().slice(0,10);exportCsv(table,visibleRows,filename+'_'+day+'.csv')});
+   new MutationObserver(apply).observe(body,{childList:true});
+   apply();
+ }
+ tableTools({bodyId:'gageTableBody',tableId:'gageTable',inputId:'gage-filter',countId:'gage-filter-count',exportId:'gage-csv',filename:'Platte_Stream_Gages',searchColumns:[1,8]});
+ tableTools({bodyId:'co-import-rows',tableId:'coDiversionTable',inputId:'diversion-filter',countId:'diversion-filter-count',exportId:'diversion-csv',filename:'Colorado_Transmountain_Diversions',searchColumns:[0,1,2,6]});
+ const host=id('reservoirCards'),input=id('reservoir-filter'),counter=id('reservoir-filter-count');
+ if(host&&input&&counter){
+   const empty=document.createElement('div');empty.className='dashboard-empty-result';empty.textContent='No reservoirs match your search.';empty.hidden=true;empty.setAttribute('role','status');host.before(empty);
+   function apply(){
+     const query=input.value.trim(),cards=[...host.querySelectorAll('.res-card')];let shown=0,changed=false;
+     for(const card of cards){const visible=!query||matches(card.querySelector('h3')?.textContent,query);if(card.classList.contains('dashboard-filter-hidden')===visible)changed=true;card.classList.toggle('dashboard-filter-hidden',!visible);if(visible)shown++}
+     count(counter,shown,cards.length,query);empty.hidden=!query||!cards.length||shown!==0;
+     if(changed)requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+   }
+   input.addEventListener('input',apply);new MutationObserver(apply).observe(host,{childList:true});apply();
+ }
+})();
+</script>
 </body>
 </html>
