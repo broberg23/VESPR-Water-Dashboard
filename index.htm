@@ -405,25 +405,124 @@ body{background:#f6f5f0;font-family:Arial,Helvetica,sans-serif;color:var(--text)
 </style>
 <style>
 .snow-grid .snow-summary{display:none}.snow-grid .awdb-shell{height:380px;overflow:hidden}.snow-grid .awdb-shell iframe{width:640px;height:1100px;left:0;top:0;transform-origin:top left;transform:scale(var(--swe-scale,1)) translateY(-425px);border:0}.snow-grid .awdb-footer{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:6px;padding:9px;background:white}.snow-grid .awdb-footer .tiny{display:none}.swe-toggle{border:1px solid #ccd5d1;background:#fff;color:#53635e;border-radius:5px;padding:5px 9px;font-size:12px;cursor:pointer}.swe-toggle[aria-pressed=true]{background:#dce8e3;border-color:#819d91;color:#243b34}.snow-grid .awdb-footer a{margin-left:auto;font-size:12px}
-</style></head>
-<body>
-<nav class="navbar navbar-expand-lg sticky-top">
-<div class="container py-2">
-<a class="navbar-brand" href="#"><i class="bi bi-droplet-half me-2 accent-cyan"></i>Platte River Water Dashboard</a>
-<div class="d-flex dashboard-jump-links"><a class="chip text-decoration-none" href="#snowpack">Snowpack</a><a class="chip text-decoration-none" href="#basin-remote">Satellite imagery</a><a class="chip text-decoration-none" href="#reservoirs">Reservoir storage</a><a class="chip text-decoration-none" href="#reservoir-conditions">Reservoir conditions</a><a class="chip text-decoration-none" href="#mac-outlook">Lake McConaughy outlook</a><a class="chip text-decoration-none" href="#canal-diversions">Canal diversions</a><a class="chip text-decoration-none" href="#gages">Stream gages</a><a class="chip text-decoration-none" href="#prripHydrologySection">PRRIP hydrology</a><a class="chip text-decoration-none" href="#evapotranspiration">Evapotranspiration</a><a class="chip text-decoration-none" href="#drought">Drought monitor</a></div>
-</div>
-</nav>
-<main class="container py-4 py-lg-5">
-<section class="hero mb-4">
-<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
-<div>
-<div class="chip mb-3"><i class="bi bi-film"></i> Live river imagery &amp; discharge</div>
-<h1 class="display-6 fw-bold mb-2">Platte River basin operations dashboard</h1>
+</style>
 
-</div>
-<div class="chip"><i class="bi bi-play-circle"></i> Live water-condition context</div>
-</div>
-<div class="d-flex align-items-center flex-wrap gap-2 mb-3"><span class="tiny">USGS HIVIS • Hover or tap a hydrograph to view the nearest camera frame.</span><select aria-label="Imagery period" class="form-select form-select-sm w-auto" id="hvDays"><option value="1">24 hours</option><option value="3">3 days</option><option selected="" value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select><button class="btn btn-sm btn-outline-info" id="hvRefresh">Refresh imagery</button></div><div class="hero-gallery"><div class="hero-video-card p-3" id="hv-Overton"><div class="fw-semibold mb-2">Platte River near Overton</div><a class="source-link" href="https://apps.usgs.gov/hivis/camera/NE_Platte_River_near_Overton" rel="noopener" target="_blank">Open USGS HIVIS</a><img alt="USGS camera near Overton" class="hv-image mt-2" src="https://usgs-nims-images.s3.amazonaws.com/720/NE_Platte_River_near_Overton/NE_Platte_River_near_Overton_newest.jpg"/><div class="tiny hv-status mt-2" role="status">Loading camera archive and discharge…</div><div class="d-flex gap-2 align-items-center my-2"><button class="btn btn-sm btn-outline-info hv-play" disabled="">Play</button><button class="btn btn-sm btn-outline-light hv-latest" disabled="">Latest</button><select aria-label="Playback speed" class="form-select form-select-sm w-auto hv-speed"><option value="750">1×</option><option value="375">2×</option><option value="1500">0.5×</option></select></div><input aria-label="Camera frame" class="form-range hv-slider" disabled="" max="0" min="0" type="range" value="0"/><div style="height:210px;position:relative"><canvas aria-label="Discharge hydrograph" class="hv-chart"></canvas></div><div class="tiny hv-flow">USGS 06768000 • Discharge (cfs)</div></div><div class="hero-video-card p-3" id="hv-Grand_Island"><div class="fw-semibold mb-2">Platte River near Grand Island</div><a class="source-link" href="https://apps.usgs.gov/hivis/camera/NE_Platte_River_near_Grand_Island" rel="noopener" target="_blank">Open USGS HIVIS</a><img alt="USGS camera near Grand Island" class="hv-image mt-2" src="https://usgs-nims-images.s3.amazonaws.com/720/NE_Platte_River_near_Grand_Island/NE_Platte_River_near_Grand_Island_newest.jpg"/><div class="tiny hv-status mt-2" role="status">Loading camera archive and discharge…</div><div class="d-flex gap-2 align-items-center my-2"><button class="btn btn-sm btn-outline-info hv-play" disabled="">Play</button><button class="btn btn-sm btn-outline-light hv-latest" disabled="">Latest</button><select aria-label="Playback speed" class="form-select form-select-sm w-auto hv-speed"><option value="750">1×</option><option value="375">2×</option><option value="1500">0.5×</option></select></div><input aria-label="Camera frame" class="form-range hv-slider" disabled="" max="0" min="0" type="range" value="0"/><div style="height:210px;position:relative"><canvas aria-label="Discharge hydrograph" class="hv-chart"></canvas></div><div class="tiny hv-flow">USGS 06770500 • Discharge (cfs)</div></div></div>
+<style id="app-design-v182">
+:root{
+ --bg:#f3f5f7;--bg2:#e9edf1;--panel:#fff;--panel2:#f7f9fb;
+ --line:#dce3e8;--text:#26343f;--muted:#526471;
+ --app-ink:#203b50;--app-accent:#17698c;--app-active:#e5f0f6;
+ --app-header-h:58px;--app-sidebar-w:208px;--app-radius:8px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--app-header-h) + 15px)!important}
+body{background:var(--bg)!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.5;color:var(--text)}
+h2[id],section[id]{scroll-margin-top:5px!important}
+.app-skip{position:fixed;top:6px;left:12px;z-index:2000;transform:translateY(-150%);background:#fff;padding:8px 15px;color:#134c65;border:2px solid #17698c}
+.app-skip:focus{transform:none}
+.app-header{position:sticky;top:0;z-index:1030;height:var(--app-header-h);background:#203b50;color:#fff;box-shadow:none;border-bottom:1px solid #1a3447}
+.app-header-inner{height:100%;display:flex;align-items:center;gap:17px;padding:0 clamp(12px,2vw,26px);max-width:none}
+.app-brand{color:#fff!important;font-size:clamp(15px,1.5vw,19px);font-weight:600;text-decoration:none;letter-spacing:-.015em;line-height:1.2;white-space:normal}
+.app-brand:hover{color:#d8edf8!important}
+.app-nav-toggle{display:inline-flex;gap:9px;align-items:center;justify-content:center;padding:8px 10px;color:#fff;background:transparent;border:1px solid #ffffff40;border-radius:5px;cursor:pointer;font:inherit;font-size:12px;white-space:nowrap;flex-shrink:0;min-height:34px}
+.app-nav-toggle:hover,.app-nav-toggle[aria-expanded=true]{background:#ffffff14;border-color:#ffffff65}
+.app-menu-icon{width:15px;display:grid;gap:3px}
+.app-menu-icon span{height:1.5px;background:currentColor;border-radius:1px}
+.app-sidebar{position:fixed;top:var(--app-header-h);bottom:0;left:0;width:var(--app-sidebar-w);background:#fff;border-right:1px solid var(--line);padding:18px 10px;overflow-y:auto;overscroll-behavior:contain;z-index:1025;display:none}
+body.app-nav-open .app-sidebar{display:block}
+.app-nav{display:flex;flex-direction:column;gap:3px}
+.app-nav a{position:relative;display:block;min-height:40px;padding:10px 12px;font-size:13px;line-height:1.4;color:#405460;font-weight:500;text-decoration:none;border-radius:4px}
+.app-nav a:hover{background:#f0f5f8;color:#173e53}
+.app-nav a[aria-current=location]{background:var(--app-active);color:#135778;font-weight:650}
+.app-nav a[aria-current=location]::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:1px;background:var(--app-accent)}
+.app-nav-backdrop:not([hidden]){display:block;position:fixed;inset:var(--app-header-h) 0 0;background:#20334460;z-index:1020}
+#dashboard-main{width:100%;max-width:1680px;margin:0 auto;padding:21px clamp(16px,2vw,32px) 36px!important;min-width:0}
+@media(min-width:1280px){body.app-nav-open #dashboard-main{width:calc(100% - var(--app-sidebar-w));margin-left:max(var(--app-sidebar-w),calc((100% - 1680px + var(--app-sidebar-w))/2));margin-right:auto}.app-nav-backdrop{display:none!important}}
+#dashboard-main>section{min-width:0}
+#dashboard-main>section.glass,#dashboard-main>section.row>div>.glass{padding:clamp(15px,1.6vw,24px)!important;margin-bottom:20px!important}
+#dashboard-main .glass{background:#fff;border:1px solid var(--line);border-radius:var(--app-radius);box-shadow:none}
+#dashboard-main .glass .glass{background:#f9fafb;border-color:#e1e7eb}
+#dashboard-main .section-title{align-items:center;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid #e1e7eb;padding-bottom:13px;margin-bottom:17px!important}
+#dashboard-main .section-title>div{min-width:0;flex:1 1 240px}
+#dashboard-main h2,#dashboard-main .section-title h2{font-family:inherit;font-size:clamp(18px,1.65vw,23px);font-weight:650;letter-spacing:-.018em;line-height:1.25;color:var(--app-ink)}
+#dashboard-main h3{font-weight:600;letter-spacing:-.012em}
+#dashboard-main .section-title .tiny{margin-top:4px}
+#dashboard-main .tiny,#dashboard-main .co-note,#dashboard-main .mac-note{font-size:12px;color:var(--muted)}
+#dashboard-main .metric,#dashboard-main .storage-pill{background:#f8fafb;border-color:#e1e7eb;border-radius:6px;box-shadow:none}
+#dashboard-main .metric .label,#dashboard-main .storage-pill .label{font-size:12px;color:var(--muted)}
+#dashboard-main .metric .value,#dashboard-main .storage-pill .value,#dashboard-main .co-number{font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+#dashboard-main .teacup-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:8px}
+#dashboard-main .teacup-card{background:#fff;border:1px solid #e0e6ea;border-radius:6px;min-width:0;padding:10px 6px}
+#dashboard-main .teacup-name{font-weight:650;line-height:1.3}
+#dashboard-main .teacup-card .teacup-meta,#dashboard-main .teacup-card .teacup-storage{font-size:11.5px;line-height:1.35}
+#dashboard-main #inlandTeacupGrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+#dashboard-main .plot-card,#dashboard-main .map-card,#dashboard-main .iframe-card,#dashboard-main .mac-panel,#dashboard-main .co-metric{border:1px solid #dce3e8;border-radius:6px;box-shadow:none;background:white}
+#dashboard-main .snow-grid,#dashboard-main .res-grid{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#dashboard-main .snow-grid .awdb-footer{background:#f8fafb;border-top:1px solid var(--line);padding:9px;gap:5px}
+#dashboard-main .swe-toggle{padding:6px 9px;font-size:12px;border-color:#d2dce3;border-radius:4px}
+#dashboard-main .swe-toggle[aria-pressed=true]{background:#e3eff6;border-color:#92b7c9;color:#164e6b}
+#dashboard-main .source-link,#dashboard-main a:not(.btn):not(.chip):not(.leaflet-control-zoom-in):not(.leaflet-control-zoom-out){text-underline-offset:2px}
+#dashboard-main .btn{border-radius:5px;box-shadow:none;line-height:1.35;font-weight:500}
+#dashboard-main .btn-outline-info,#dashboard-main .btn-outline-light,#dashboard-main .btn-outline-secondary{--bs-btn-color:#245c71;--bs-btn-border-color:#b9ced9;--bs-btn-hover-bg:#e8f2f8;--bs-btn-hover-color:#153e52;--bs-btn-hover-border-color:#7fa8bb;--bs-btn-active-bg:#d5e9f4;--bs-btn-active-color:#153e52;--bs-btn-active-border-color:#80aabe}
+#dashboard-main .form-select,#dashboard-main .form-control{border-radius:5px;border-color:#cbd7df;font-size:13px;min-height:32px}
+#dashboard-main .form-range{accent-color:#17698c}
+#dashboard-main .chip,#dashboard-main .source-pill,#dashboard-main .toggle-chip,#dashboard-main .site-chip,#dashboard-main .tab-btn,#dashboard-main .canal-chip{border-radius:4px;font-size:12px}
+#dashboard-main .tab-btn.active,#dashboard-main .site-chip.active,#basin-remote button.active{background:#e3eff6;border-color:#8cb1c4;color:#14516e}
+#basin-remote .rs-tools{margin-top:12px}
+#basin-remote button{border-radius:5px}
+#rs-map,#co-diversion-map{border:1px solid var(--line)!important;border-radius:6px!important}
+#dashboard-main .table-responsive{overflow-x:auto;max-width:100%;scrollbar-width:thin}
+#dashboard-main table{font-size:13px;--bs-table-border-color:#dce3e8;--bs-table-striped-bg:#f6f8fa}
+#dashboard-main table th{background:#eef3f6;color:#405460;font-weight:650;vertical-align:middle}
+#dashboard-main table td,#dashboard-main table th{font-variant-numeric:tabular-nums;padding:8px 10px}
+#dashboard-main table tbody tr:hover{background:#f3f8fa}
+#dashboard-main .hero{background:#fff!important;border:1px solid var(--line)!important;border-radius:var(--app-radius)!important;padding:clamp(15px,1.6vw,24px)!important;margin-bottom:20px!important}
+.app-section-header{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;padding-bottom:13px;border-bottom:1px solid #e1e7eb;margin-bottom:17px}
+#dashboard-main .app-section-header h1{font-family:inherit;font-size:clamp(20px,1.9vw,26px)!important;font-weight:650!important;letter-spacing:-.018em;color:var(--app-ink);line-height:1.2;margin:0!important;white-space:normal}
+.app-section-header p{margin:5px 0 0}
+.app-camera-toolbar{display:flex;align-items:center;gap:8px}
+#dashboard-main .hero-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#dashboard-main .hero-video-card{background:#fff;border-radius:6px;border-color:#dce3e8;padding:13px!important}
+.app-camera-heading{display:flex;justify-content:space-between;align-items:baseline;gap:5px 12px;flex-wrap:wrap;margin-bottom:10px}
+.app-camera-heading .fw-semibold{font-size:15px;margin:0!important;color:#263e50}
+.app-camera-heading .source-link{font-size:12px;white-space:nowrap}
+#dashboard-main .hv-image{border-radius:4px;margin-top:0!important;background:#e9eef2}
+#dashboard-main .hv-status{min-height:2.3em}
+#dashboard-main :is(button,select,a,input,summary):focus-visible,.app-header :focus-visible,.app-sidebar :focus-visible{outline:2px solid #2781ad;outline-offset:3px}
+.app-header :focus-visible{outline-color:#d7efff}
+@media(max-width:900px){#dashboard-main .snow-grid,#dashboard-main .res-grid,#dashboard-main #reservoirCards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){:root{--app-header-h:56px;--app-sidebar-w: min(280px, 85vw)}#dashboard-main{padding:12px 10px 24px!important}#dashboard-main .hero-gallery{grid-template-columns:minmax(0,1fr)}#dashboard-main .hero,#dashboard-main>section.glass{padding:12px!important}.app-section-header{gap:12px}.app-camera-toolbar{width:100%}.app-camera-heading{align-items:flex-start}.app-header-inner{gap:10px}#dashboard-main .teacup-row,#dashboard-main #inlandTeacupGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard-main #reservoirCards .lake-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard-main .snow-grid .awdb-footer a{margin-left:0!important}#dashboard-main table td,#dashboard-main table th{padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<a class="app-skip" href="#dashboard-main">Skip to dashboard</a>
+<header class="app-header">
+  <div class="app-header-inner">
+    <button type="button" id="app-nav-toggle" class="app-nav-toggle" aria-controls="app-sections" aria-expanded="false"><span class="app-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span>Sections</span></button>
+    <a class="app-brand" href="#river-imagery">Platte River Water Dashboard</a>
+  </div>
+</header>
+<aside class="app-sidebar" id="app-sections" aria-label="Dashboard sections">
+  <nav class="app-nav" aria-label="Sections">
+    <a href="#river-imagery">River imagery</a>
+    <a href="#snowpack">Snowpack</a>
+    <a href="#basin-remote">Satellite imagery</a>
+    <a href="#reservoirs">Reservoir storage</a>
+    <a href="#reservoir-conditions">Reservoir conditions</a>
+    <a href="#mac-outlook">Lake McConaughy outlook</a>
+    <a href="#canal-diversions">Canal diversions</a>
+    <a href="#colorado-imports">Transmountain diversions</a>
+    <a href="#gages">Stream gages</a>
+    <a href="#prripHydrologySection">PRRIP hydrology</a>
+    <a href="#evapotranspiration">Evapotranspiration</a>
+    <a href="#drought">Drought monitor</a>
+  </nav>
+</aside>
+<div class="app-nav-backdrop" id="app-nav-backdrop" hidden></div>
+<main class="container py-4 py-lg-5" id="dashboard-main" tabindex="-1">
+<section class="hero mb-4" id="river-imagery">
+<div class="app-section-header"><div><h1>River imagery &amp; discharge</h1><p class="tiny">Hover or tap a hydrograph to view the corresponding camera frame.</p></div><div class="app-camera-toolbar"><select aria-label="Imagery period" class="form-select form-select-sm w-auto" id="hvDays"><option value="1">24 hours</option><option value="3">3 days</option><option selected="" value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select><button class="btn btn-sm btn-outline-info" id="hvRefresh">Refresh imagery</button></div></div><div class="hero-gallery"><div class="hero-video-card p-3" id="hv-Overton"><div class="app-camera-heading"><div class="fw-semibold mb-2">Platte River near Overton</div><a class="source-link" href="https://apps.usgs.gov/hivis/camera/NE_Platte_River_near_Overton" rel="noopener" target="_blank">Open USGS HIVIS</a></div><img alt="USGS camera near Overton" class="hv-image mt-2" src="https://usgs-nims-images.s3.amazonaws.com/720/NE_Platte_River_near_Overton/NE_Platte_River_near_Overton_newest.jpg"/><div class="tiny hv-status mt-2" role="status">Loading camera archive and discharge…</div><div class="d-flex gap-2 align-items-center my-2"><button class="btn btn-sm btn-outline-info hv-play" disabled="">Play</button><button class="btn btn-sm btn-outline-light hv-latest" disabled="">Latest</button><select aria-label="Playback speed" class="form-select form-select-sm w-auto hv-speed"><option value="750">1×</option><option value="375">2×</option><option value="1500">0.5×</option></select></div><input aria-label="Camera frame" class="form-range hv-slider" disabled="" max="0" min="0" type="range" value="0"/><div style="height:210px;position:relative"><canvas aria-label="Discharge hydrograph" class="hv-chart"></canvas></div><div class="tiny hv-flow">USGS 06768000 • Discharge (cfs)</div></div><div class="hero-video-card p-3" id="hv-Grand_Island"><div class="app-camera-heading"><div class="fw-semibold mb-2">Platte River near Grand Island</div><a class="source-link" href="https://apps.usgs.gov/hivis/camera/NE_Platte_River_near_Grand_Island" rel="noopener" target="_blank">Open USGS HIVIS</a></div><img alt="USGS camera near Grand Island" class="hv-image mt-2" src="https://usgs-nims-images.s3.amazonaws.com/720/NE_Platte_River_near_Grand_Island/NE_Platte_River_near_Grand_Island_newest.jpg"/><div class="tiny hv-status mt-2" role="status">Loading camera archive and discharge…</div><div class="d-flex gap-2 align-items-center my-2"><button class="btn btn-sm btn-outline-info hv-play" disabled="">Play</button><button class="btn btn-sm btn-outline-light hv-latest" disabled="">Latest</button><select aria-label="Playback speed" class="form-select form-select-sm w-auto hv-speed"><option value="750">1×</option><option value="375">2×</option><option value="1500">0.5×</option></select></div><input aria-label="Camera frame" class="form-range hv-slider" disabled="" max="0" min="0" type="range" value="0"/><div style="height:210px;position:relative"><canvas aria-label="Discharge hydrograph" class="hv-chart"></canvas></div><div class="tiny hv-flow">USGS 06770500 • Discharge (cfs)</div></div></div>
 </section>
 <section class="glass p-3 p-lg-4 mb-4">
 <div class="section-title mb-3">
@@ -2790,5 +2889,35 @@ function run(){configs.forEach(refresh)};document.querySelectorAll('iframe[title
 </script><script>
 (()=>{for(const shell of document.querySelectorAll('.snow-grid .awdb-shell')){const resize=()=>{const scale=shell.clientWidth/640;if(scale>0){shell.style.setProperty('--swe-scale',scale);shell.style.height=(380*scale)+'px';}};resize();if(window.ResizeObserver)new ResizeObserver(resize).observe(shell);else window.addEventListener('resize',resize);}})();
 </script>
+
+<script id="app-navigation-v182">
+(()=>{'use strict';
+ const body=document.body,button=document.getElementById('app-nav-toggle'),nav=document.getElementById('app-sections'),backdrop=document.getElementById('app-nav-backdrop');
+ const wide=window.matchMedia('(min-width:1280px)');
+ const links=[...nav.querySelectorAll('a[href^="#"]')], items=links.map(a=>({a,el:document.getElementById(a.getAttribute('href').slice(1))})).filter(x=>x.el);
+ let opened=false, timer=0;
+ function setOpen(value,notify=true){
+   opened=value;body.classList.toggle('app-nav-open',value);button.setAttribute('aria-expanded',String(value));nav.inert=!value;
+   backdrop.hidden=!value||wide.matches;
+   if(notify){requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}
+ }
+ function markSection(){
+   timer=0;const line=document.querySelector('.app-header').getBoundingClientRect().bottom+95;
+   let best=items[0];for(const item of items)if(item.el.getBoundingClientRect().top<=line)best=item;
+   if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)best=items.at(-1);
+   const anchor=items.find(item=>item.a.hash===window.location.hash);if(anchor&&best&&Math.abs(anchor.el.getBoundingClientRect().top-best.el.getBoundingClientRect().top)<12)best=anchor;
+   links.forEach(a=>{if(a===best?.a)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ }
+ function schedule(){if(!timer)timer=requestAnimationFrame(markSection)}
+ button.addEventListener('click',()=>setOpen(!opened));
+ backdrop.addEventListener('click',()=>{setOpen(false);button.focus()});
+ nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&!wide.matches){setOpen(false);const el=document.getElementById(a.hash.slice(1));if(el){el.setAttribute('tabindex','-1');requestAnimationFrame(()=>el.focus({preventScroll:true}))}}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened){setOpen(false);button.focus()}});
+ const change=()=>{setOpen(wide.matches);schedule()};if(wide.addEventListener)wide.addEventListener('change',change);else wide.addListener(change);
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});window.addEventListener('hashchange',schedule);
+ setOpen(wide.matches,false);schedule();window.addEventListener('load',schedule,{once:true});
+})();
+</script>
+
 </body>
 </html>
