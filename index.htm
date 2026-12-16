@@ -1499,59 +1499,121 @@ async function history(){const id=$('co-history-select').value,host=$('co-histor
 </div>
 </section>
 <section class="glass p-3 p-lg-4 mb-4" id="prripHydrologySection">
+<style>
+#prripHydrologySection .section-title>a{margin-left:auto;white-space:nowrap}
+#prripHydrologySection .prrip-visual-layout{container-type:inline-size}
+#prripHydrologySection .prrip-context{display:grid;grid-template-columns:minmax(230px,1fr) minmax(100px,.32fr) minmax(170px,.76fr);background:#f3f5f6;border:1px solid #dce3e6;border-radius:7px;padding:15px 19px;gap:20px;align-items:center;margin-bottom:17px}
+#prripHydrologySection .prrip-context-cell{min-width:0}
+#prripHydrologySection .prrip-context-cell+.prrip-context-cell{border-left:1px solid #dce3e6;padding-left:20px}
+#prripHydrologySection .prrip-eyebrow{font-size:12px;font-weight:600;color:#52616b;margin-bottom:7px;display:block}
+#prripHydrologySection .prrip-condition-scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:390px}
+#prripHydrologySection .prrip-condition-option{background:#e5eaed;color:#52616c;border:1px solid transparent;border-radius:4px;font-size:13px;font-weight:600;padding:6px 8px;text-align:center}
+#prripHydrologySection .prrip-condition-option.is-selected[data-condition="dry"]{background:#fae8d0;color:#8a4b13;border-color:#e3b67d}
+#prripHydrologySection .prrip-condition-option.is-selected[data-condition="normal"]{background:#e1eee8;color:#246745;border-color:#a9c8b6}
+#prripHydrologySection .prrip-condition-option.is-selected[data-condition="wet"]{background:#dcebf5;color:#235f87;border-color:#a7c8df}
+#prripHydrologySection .prrip-condition-other{font-size:17px;font-weight:700;color:#29414f}
+#prripHydrologySection .prrip-index{font-size:24px;font-weight:750;line-height:1.15;letter-spacing:-.025em;color:#29414f;font-variant-numeric:tabular-nums}
+#prripHydrologySection .prrip-period{font-size:14px;font-weight:650;line-height:1.4;color:#29414f}
+#prripHydrologySection .prrip-chart-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:stretch}
+#prripHydrologySection .prrip-panel{min-width:0;border:1px solid #dce3e6;border-radius:7px;padding:18px 19px;background:#fff}
+#prripHydrologySection .prrip-panel h3{margin:0;color:#293f4d;font-size:16px;font-weight:700;line-height:1.3}
+#prripHydrologySection .prrip-chart-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+#prripHydrologySection .prrip-chart-unit{font-size:11px;color:#66757f}
+#prripHydrologySection .prrip-schedule-scroll{overflow-x:auto;padding-top:8px;padding-bottom:3px}
+#prripHydrologySection .prrip-schedule-frame{display:grid;grid-template-columns:43px minmax(0,1fr);grid-template-rows:244px auto;gap:0 7px;min-width:260px}
+#prripHydrologySection .prrip-yaxis,#prripHydrologySection .prrip-plot{position:relative;min-width:0}
+#prripHydrologySection .prrip-yaxis span{position:absolute;right:1px;transform:translateY(50%);font-size:11px;color:#5c6972;font-variant-numeric:tabular-nums;white-space:nowrap}
+#prripHydrologySection .prrip-plot{display:flex;align-items:stretch;gap:4px;border-bottom:1px solid #b9c6cd}
+#prripHydrologySection .prrip-gridline{position:absolute;left:0;right:0;border-top:1px solid #e7ecef;pointer-events:none}
+#prripHydrologySection .prrip-plot-col{flex:1;min-width:0;display:flex;justify-content:center;align-items:flex-end;position:relative}
+#prripHydrologySection .prrip-bar{width:70%;max-width:105px;min-width:9px;height:var(--bar-height,0%);background:var(--bar-color,#2874b0);border-radius:5px 5px 0 0;position:relative;z-index:1}
+#prripHydrologySection .prrip-plot-col.is-current .prrip-bar{box-shadow:inset 0 0 0 2px rgba(32,55,72,.35)}
+#prripHydrologySection .prrip-bar-label{position:absolute;bottom:var(--bar-height,0%);left:50%;transform:translate(-50%,-4px);font-variant-numeric:tabular-nums;color:#334b5a;font-size:12px;font-weight:700;white-space:nowrap;z-index:2}
+#prripHydrologySection .prrip-plot-col.is-current .prrip-bar-label{color:#215d90}
+#prripHydrologySection .prrip-date-axis{display:flex;gap:4px}
+#prripHydrologySection .prrip-date-label{flex:1;min-width:0;text-align:center;font-size:11px;line-height:1.35;color:#52616b;padding:9px 0 0;overflow-wrap:anywhere}
+#prripHydrologySection .prrip-date-label.is-current{font-weight:750;color:#205b89}
+#prripHydrologySection .prrip-current-note{display:block;margin-top:3px;font-size:10px;color:#205b89;font-weight:650}
+#prripHydrologySection .prrip-compare-row{margin:0 0 17px}
+#prripHydrologySection .prrip-compare-label{display:flex;justify-content:space-between;gap:5px 9px;flex-wrap:wrap;align-items:baseline;font-size:13px;line-height:1.25;color:#344955;font-weight:600}
+#prripHydrologySection .prrip-compare-value{font-size:14px;color:#2c414e;font-weight:750;font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap}
+#prripHydrologySection .prrip-observed .prrip-compare-value{font-size:25px;line-height:1.12;color:#205b89;letter-spacing:-.02em}
+#prripHydrologySection .prrip-track{height:12px;background:#ebeff1;border-radius:3px;margin-top:7px;overflow:hidden;position:relative}
+#prripHydrologySection .prrip-track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--tick-width,25%) - 1px),rgba(116,139,154,.20) calc(var(--tick-width,25%) - 1px),rgba(116,139,154,.20) var(--tick-width,25%));pointer-events:none}
+#prripHydrologySection .prrip-fill{height:100%;width:var(--bar-width,0%);border-radius:3px;background:#96acba;position:relative;z-index:1}
+#prripHydrologySection .prrip-observed .prrip-fill{background:#2874b0}
+#prripHydrologySection .prrip-fill.is-missing{width:100%;background:repeating-linear-gradient(135deg,#e9edef 0,#e9edef 4px,#f4f6f7 4px,#f4f6f7 8px)}
+#prripHydrologySection .prrip-flow-status{font-size:11px;margin-top:5px;color:#65737a;font-weight:600}
+#prripHydrologySection .prrip-flow-status.is-met{color:#287746}
+#prripHydrologySection .prrip-flow-status.is-below{color:#a34b3d}
+#prripHydrologySection .prrip-observed .prrip-flow-status,#prripHydrologySection .prrip-source-status{font-weight:400;font-size:11px;color:#66757f}
+#prripHydrologySection .prrip-comparison-axis{height:20px;position:relative;color:#65737a;font-size:10px;font-variant-numeric:tabular-nums;margin-top:-7px}
+#prripHydrologySection .prrip-comparison-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#prripHydrologySection .prrip-comparison-axis span:first-child{transform:none}
+#prripHydrologySection .prrip-comparison-axis span:last-child{transform:translateX(-100%)}
+#prripHydrologySection .prrip-source-status{margin-top:10px}
+#prripHydrologySection .prrip-period-note{display:block;font-size:11px;color:#996322;margin-top:3px}
+@container (max-width:780px){
+ #prripHydrologySection .prrip-chart-grid{grid-template-columns:1fr}
+ #prripHydrologySection .prrip-context{grid-template-columns:minmax(0,1fr) minmax(0,.55fr) minmax(0,.85fr);gap:12px;padding:13px}
+ #prripHydrologySection .prrip-context-cell+.prrip-context-cell{padding-left:12px}
+}
+@container (max-width:500px){
+ #prripHydrologySection .prrip-context{grid-template-columns:1fr 1fr}
+ #prripHydrologySection .prrip-context-cell:first-child{grid-column:1/-1;border-bottom:1px solid #dce3e6;padding-bottom:12px}
+ #prripHydrologySection .prrip-context-cell:nth-child(2){border-left:0;padding-left:0}
+ #prripHydrologySection .prrip-panel{padding:15px 12px}
+ #prripHydrologySection .prrip-schedule-frame{grid-template-rows:205px auto}
+ #prripHydrologySection .prrip-date-label{font-size:10px}
+}
+@media(max-width:600px){
+ #prripHydrologySection .prrip-chart-grid{grid-template-columns:1fr}
+}
+</style>
 <div class="section-title mb-3">
 <div>
 <h2 class="h4 mb-0">PRRIP hydrology status</h2>
-<div class="tiny">Latest published hydrologic designation and protected-flow context. <a href="https://platteriverprogram.org/hydrologic-conditions" rel="noopener noreferrer" target="_blank">PRRIP source</a></div>
+</div>
+<a class="tiny" href="https://platteriverprogram.org/hydrologic-conditions" rel="noopener noreferrer" target="_blank">PRRIP source</a>
+</div>
+<div class="prrip-visual-layout">
+<div class="prrip-context">
+<div class="prrip-context-cell">
+<span class="prrip-eyebrow">Hydrologic condition</span>
+<div class="prrip-condition-scale" id="prripConditionScale" role="group" aria-label="Published hydrologic condition"></div>
+</div>
+<div class="prrip-context-cell">
+<span class="prrip-eyebrow">HC index</span>
+<div class="prrip-index" id="prripConditionHcIndex">—</div>
+</div>
+<div class="prrip-context-cell">
+<span class="prrip-eyebrow">Published period</span>
+<div class="prrip-period" id="prripConditionPeriod">—</div>
+<span class="prrip-period-note" id="prripPeriodNote" hidden></span>
 </div>
 </div>
-<div class="prrip-top-grid mb-3">
-<div class="metric h-100 prrip-compact">
-<div class="label">Latest published hydrologic condition</div>
-<div class="value accent-orange" id="prripConditionLabel">Dry</div>
-<div class="tiny mt-1" id="prripConditionHcIndex">HC index: 0.032</div>
-<div class="tiny mt-2 mb-2" id="prripConditionPeriod">December 1, 2026 - February 28, 2027</div>
-<div class="tiny" id="prripConditionExplain">PRRIP classifies periods as Dry, Normal, or Wet using its hydrologic conditions index. Final designation; dry threshold for this period: 0.25.</div>
+<div class="prrip-chart-grid">
+<div class="prrip-panel">
+<div class="prrip-chart-head">
+<h3>USFWS target-flow schedule</h3><span class="prrip-chart-unit">Discharge (cfs)</span>
 </div>
-<div class="metric h-100 prrip-compact">
-<div class="label">Today's USFWS target discharge</div>
-<div class="value accent-yellow" id="prripTargetToday">--</div>
-<div class="tiny" id="prripTargetWindow">Checking published schedule</div>
-</div>
-<div class="metric h-100 prrip-compact">
-<div class="label">Grand Island Stream Gage (06770500)</div>
-<div class="value accent-pink" id="prripGrandIslandToday">Stream gage reference</div>
-<div class="tiny">Current discharge (cfs): <strong id="prripGrandIslandCurrentInline" style="color:var(--pink)">--</strong></div>
-<div class="tiny" id="prripGrandIslandUpdated">Last update: --</div>
+<div class="prrip-schedule-scroll">
+<div class="prrip-schedule-frame" id="prripTargetChart" role="img" aria-label="Published target-flow schedule">
+<div class="prrip-yaxis" id="prripTargetAxis"></div>
+<div class="prrip-plot" id="prripTargetPlot"></div>
+<div></div>
+<div class="prrip-date-axis" id="prripTargetDates"></div>
 </div>
 </div>
-<div class="prrip-bottom-grid">
-<div class="metric h-100">
-<div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-2">
-<h3 class="h6 mb-0">Latest published target-flow schedule</h3>
-<span class="chip"><i class="bi bi-calendar-range"></i> <span id="prripSchedulePeriod">Latest published period</span></span>
+<div class="prrip-source-status" id="prripTargetScheduleNote">Checking published schedule…</div>
 </div>
-<div class="chart-box" style="height:255px"><canvas id="prripTargetChart"></canvas></div>
-<div class="tiny mt-2" id="prripTargetScheduleNote">Latest published schedule: December 2026–February 2027.</div>
+<div class="prrip-panel">
+<div class="prrip-chart-head">
+<h3>Grand Island flow comparison</h3><a class="tiny" href="https://waterdata.usgs.gov/monitoring-location/06770500/" target="_blank" rel="noopener noreferrer">Gage 06770500</a>
 </div>
-<div class="metric h-100 prrip-narrative">
-<div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-2">
-<h3 class="h6 mb-0">Are USFWS target flows being met?</h3>
-<span class="chip"><i class="bi bi-bullseye"></i> Grand Island check</span>
+<div id="prripFlowComparison" role="group" aria-label="Grand Island flow and reference discharges"></div>
+<div class="prrip-comparison-axis" id="prripComparisonAxis" aria-hidden="true"></div>
 </div>
-<div class="value" id="prripTargetMetValue">Checking…</div>
-<div class="tiny mt-2" id="prripTargetMetDetail">USFWS target discharge: -- cfs. Current discharge: -- cfs.</div>
-</div>
-<div class="metric h-100 prrip-narrative">
-<div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-2">
-<h3 class="h6 mb-0">Protected instream-flow reference</h3>
-<span class="chip"><i class="bi bi-signpost-split"></i> Grand Island benchmark set</span>
-</div>
-<div class="protected-flow-list" id="protectedFlowRows">
-<div class="protected-flow-row"><span>Central Platte NRD protected flow</span><strong>Loading…</strong></div>
-<div class="protected-flow-row"><span>Nebraska Game and Parks protected flow</span><strong>Loading…</strong></div>
-</div>
-<div class="tiny mt-3" id="prripInstreamMetDetail">Grand Island discharge: -- cfs.</div>
 </div>
 </div>
 </section>
@@ -2902,71 +2964,131 @@ try{const saved=JSON.parse(localStorage.getItem('vespr-prrip-schedule')||'null')
 
 async function renderPrripHydrology(grandIslandFlow=null, grandIslandUpdatedAt=null) {
   prripLastFlow=grandIslandFlow; prripLastUpdated=grandIslandUpdatedAt;
-  const currentSchedule = prripHydrology.current.schedule;
-  document.getElementById("prripSchedulePeriod").textContent = prripHydrology.current.period;
-  const dailyReading = String(grandIslandUpdatedAt || "").startsWith("CNPPID daily reading");
-  const flowQualifier = dailyReading ? " (CNPPID daily reading; not instantaneous)" : "";
-  const now = new Date();
-  const todayISO = prripToday();
-  const todayTarget = todayISO >= prripHydrology.current.start && todayISO <= prripHydrology.current.end ? currentSchedule.find(s => todayISO.slice(5) >= s.start && todayISO.slice(5) <= s.end) : null;
-  prripHydrology.current.targetToday = todayTarget?.value ?? null;
-  document.getElementById('prripConditionLabel').textContent = prripHydrology.current.label;
-  document.getElementById('prripConditionPeriod').textContent = prripHydrology.current.period;
-  document.getElementById('prripConditionHcIndex').textContent = `HC index: ${prripHydrology.current.hcIndex==null?"Unavailable":fmt(prripHydrology.current.hcIndex,3)}`;
-  document.getElementById('prripTargetToday').textContent = todayTarget ? `${fmt(todayTarget.value,0)} cfs` : "Not published";
-  document.getElementById('prripTargetWindow').textContent = todayTarget ? `${todayTarget.label} block` : "No verified target for today";
-  document.getElementById('prripConditionExplain').textContent = `PRRIP classifies periods as Dry, Normal, or Wet using its hydrologic conditions index. ${prripHydrology.current.thresholdText}`;
-  document.getElementById('prripGrandIslandToday').textContent = 'Stream gage reference';
-  document.getElementById('prripGrandIslandCurrentInline').textContent = Number.isFinite(grandIslandFlow) ? `${fmt(grandIslandFlow,0)} cfs` : '--';
-  document.getElementById('prripGrandIslandUpdated').textContent = `Last update: ${grandIslandUpdatedAt || '--'}`;
-
-  const met = Number.isFinite(grandIslandFlow) && grandIslandFlow >= prripHydrology.current.targetToday;
-  const targetMetEl = document.getElementById('prripTargetMetValue');
-  const targetMetDetailEl = document.getElementById('prripTargetMetDetail');
-  const protectedRowsEl = document.getElementById('protectedFlowRows');
-  const protectedDetailEl = document.getElementById('prripInstreamMetDetail');
-
-  if (!todayTarget) {
-    targetMetEl.textContent = "Unknown";
-    targetMetEl.className = "value accent-yellow";
-    targetMetDetailEl.textContent = "No verified USFWS target for today.";
-  } else if (Number.isFinite(grandIslandFlow)) {
-    targetMetEl.textContent = met ? 'Yes' : 'No';
-    targetMetEl.className = `value ${met ? 'accent-green' : 'accent-red'}`;
-    targetMetDetailEl.textContent = `USFWS target discharge: ${fmt(prripHydrology.current.targetToday,0)} cfs. Current discharge: ${fmt(grandIslandFlow,0)} cfs${flowQualifier}.`;
-  } else {
-    targetMetEl.textContent = 'Unknown';
-    targetMetEl.className = 'value accent-yellow';
-    targetMetDetailEl.textContent = `USFWS target discharge: ${fmt(prripHydrology.current.targetToday,0)} cfs. Current discharge: unavailable.`;
+  const current=prripHydrology.current;
+  const schedule=(current.schedule || []).filter(s=>Number.isFinite(s.value) && s.value>=0);
+  const today=prripToday();
+  // Resolve month/day blocks to the calendar years of the published period.
+  const periodStart=current.start, periodEnd=current.end;
+  const inPeriod=today>=periodStart && today<=periodEnd;
+  const fullDate=(md, anchor)=>{const year=Number(anchor.slice(0,4));return (md>=anchor.slice(5)?year:year+1)+'-'+md;};
+  const bounds=s=>{
+    const start=fullDate(s.start,periodStart);
+    const end=fullDate(s.end,start);
+    return {start,end};
+  };
+  const todayTarget=inPeriod ? schedule.find(s=>{const b=bounds(s);return today>=b.start && today<=b.end;}) : null;
+  const target=todayTarget?.value ?? null;
+  current.targetToday=target;
+  const flow=Number.isFinite(grandIslandFlow) && grandIslandFlow>=0 ? grandIslandFlow : null;
+  const $=id=>document.getElementById(id);
+  const el=(tag, cls, value)=>{
+    const node=document.createElement(tag);
+    if(cls) node.className=cls;
+    if(value!==undefined) node.textContent=value;
+    return node;
+  };
+  // Common round scales with room for labels; no implied zero when a reading is missing.
+  const scale=(values, divisions=5)=>{
+    const maxValue=Math.max(0,...values.filter(v=>Number.isFinite(v)&&v>=0));
+    const rough=(maxValue>0?maxValue*1.08:100)/divisions;
+    const magnitude=10**Math.floor(Math.log10(rough));
+    const step=([1,2,2.5,5,10].find(n=>n*magnitude>=rough)||10)*magnitude;
+    const max=Math.max(step,Math.ceil(maxValue*1.08/step)*step);
+    const ticks=Array.from({length:Math.round(max/step)+1},(_,i)=>i*step);
+    return {max,ticks};
+  };
+  const condition=$('prripConditionScale');
+  const label=String(current.label || 'Unavailable');
+  condition.replaceChildren();
+  condition.setAttribute('aria-label','Published hydrologic condition: '+label);
+  if(current.thresholdText) condition.title=current.thresholdText;
+  const categories=['Dry','Normal','Wet'];
+  for(const category of categories){
+    const selected=category.toLowerCase()===label.toLowerCase();
+    const item=el('span','prrip-condition-option'+(selected?' is-selected':''),category);
+    item.dataset.condition=category.toLowerCase();
+    if(selected) item.setAttribute('aria-current','true');
+    condition.append(item);
   }
+  if(!categories.some(c=>c.toLowerCase()===label.toLowerCase())) condition.replaceChildren(el('div','prrip-condition-other',label));
+  $('prripConditionHcIndex').textContent=Number.isFinite(current.hcIndex)?fmt(current.hcIndex,3):'—';
+  $('prripConditionPeriod').textContent=current.period || 'Not published';
+  const periodNote=$('prripPeriodNote');
+  periodNote.hidden=inPeriod;
+  periodNote.textContent=inPeriod?'':'Outside published period';
 
-  const protectedRows = [
-    protectedFlowBenchmarks.cpnrd,
-    protectedFlowBenchmarks.ngpc
-  ];
-  if (protectedRowsEl) {
-    protectedRowsEl.innerHTML = protectedRows.map(item => {
-      const metText = Number.isFinite(grandIslandFlow) ? (grandIslandFlow >= item.value ? 'met' : 'below') : 'unknown';
-      const cls = !Number.isFinite(grandIslandFlow) ? 'accent-yellow' : (grandIslandFlow >= item.value ? 'accent-green' : 'accent-red');
-      return `<div class="protected-flow-row"><span>${item.label}</span><strong class="${cls}">${fmt(item.value,0)} cfs • ${metText}</strong></div>`;
-    }).join('');
+  const chart=$('prripTargetChart'), axis=$('prripTargetAxis'), plot=$('prripTargetPlot'), dates=$('prripTargetDates');
+  axis.replaceChildren();plot.replaceChildren();dates.replaceChildren();
+  chart.setAttribute('aria-label',schedule.length?
+    'USFWS target-flow schedule (cfs): '+schedule.map(s=>s.label+' '+fmt(s.value,0)+(s===todayTarget?' (current block)':'')).join('; '):
+    'No published target-flow schedule available');
+  const chartScale=scale(schedule.map(s=>s.value));
+  for(const tick of chartScale.ticks){
+    const pos=(tick/chartScale.max*100)+'%';
+    const mark=el('span','',fmt(tick,0));mark.style.bottom=pos;axis.append(mark);
+    const line=el('div','prrip-gridline');line.style.bottom=pos;plot.append(line);
   }
-  if (protectedDetailEl) {
-    protectedDetailEl.textContent = Number.isFinite(grandIslandFlow)
-      ? `Grand Island discharge: ${fmt(grandIslandFlow,0)} cfs${flowQualifier}.`
-      : 'Grand Island discharge is currently unavailable, so protected-flow comparisons are shown as unavailable.';
+  const scheduleColors=['#398dc1','#e9b84e','#a480d2','#66bc79','#42b4ab','#e38a65','#788ac7','#c77aa3'];
+  for(const [index,s] of schedule.entries()){
+    const active=s===todayTarget;
+    const past=today>bounds(s).end;
+    const col=el('div','prrip-plot-col'+(active?' is-current':past?' is-past':''));
+    col.style.setProperty('--bar-height',(s.value/chartScale.max*100)+'%');
+    col.style.setProperty('--bar-color',scheduleColors[index%scheduleColors.length]);
+    col.title=s.label+': '+fmt(s.value,0)+' cfs'+(active?' — current block':'');
+    col.append(el('div','prrip-bar'),el('span','prrip-bar-label',fmt(s.value,0)));
+    plot.append(col);
+    const d=el('div','prrip-date-label'+(active?' is-current':''),s.label);
+    if(active) d.append(el('span','prrip-current-note','Current'));
+    dates.append(d);
   }
+  $('prripTargetScheduleNote').textContent=prripRefreshStatus+(schedule.length?'':' · Schedule unavailable');
 
-  if (prripTargetChart) prripTargetChart.destroy();
-  prripTargetChart = new Chart(document.getElementById('prripTargetChart'), {
-    type:'bar',
-    data:{
-      labels: currentSchedule.map(s => s.label),
-      datasets:[{ label:'Target flow', data: currentSchedule.map(s => s.value), backgroundColor:['rgba(57,198,255,.82)','rgba(255,209,102,.82)','rgba(179,136,255,.82)','rgba(124,255,107,.82)'], borderWidth:0, borderRadius:8 }]
-    },
-    options: chartOptions('cfs')
-  });
-  document.getElementById('prripTargetScheduleNote').textContent = `The latest published period was classified as ${prripHydrology.current.label}. ${prripRefreshStatus}. Targets: ${currentSchedule.map(s => `${s.label} (${fmt(s.value,0)} cfs)`).join(', ')} sequence.`;
+  // Combine only identical protected-flow values. Distinct benchmarks remain distinct.
+  const protectedRows=Object.values(protectedFlowBenchmarks).filter(item=>Number.isFinite(item.value) && item.value>=0);
+  const grouped=[];
+  for(const item of protectedRows){
+    const match=grouped.find(row=>row.value===item.value);
+    if(match) match.items.push(item);
+    else grouped.push({value:item.value,items:[item]});
+  }
+  const references=[{label:'Current USFWS target',value:target},
+    ...grouped.map(g=>({
+      label:g.items.length>1?'CPNRD & Nebraska Game and Parks protected flow':g.items[0].label,
+      fullLabel:g.items.map(i=>i.label).join(' · '),value:g.value
+    }))];
+  const compScale=scale([flow,...references.map(r=>r.value)],4);
+  const rows=$('prripFlowComparison');rows.replaceChildren();
+  const comparisonAxis=$('prripComparisonAxis');comparisonAxis.replaceChildren();
+  const addRow=(label,value,observed,fullLabel)=>{
+    const row=el('div','prrip-compare-row'+(observed?' prrip-observed':''));
+    const heading=el('div','prrip-compare-label');
+    const title=el('span','',label);
+    if(fullLabel) title.title=fullLabel;
+    heading.append(title,el('strong','prrip-compare-value',value===null?(observed?'Unavailable':'Not published'):fmt(value,0)+' cfs'));
+    row.append(heading);
+    const track=el('div','prrip-track');
+    track.style.setProperty('--tick-width',(100/(compScale.ticks.length-1||1))+'%');
+    const fill=el('div','prrip-fill'+(value===null?' is-missing':''));
+    if(value!==null) fill.style.setProperty('--bar-width',(value/compScale.max*100)+'%');
+    track.append(fill);track.setAttribute('aria-hidden','true');row.append(track);
+    let detail='',cls='';
+    if(observed) { detail=flow===null?'No current observation':(grandIslandUpdatedAt || 'Observation time unavailable'); if(flow===null && grandIslandUpdatedAt) row.title=grandIslandUpdatedAt; }
+    else if(value===null) detail='No verified target for today';
+    else if(flow===null) detail='Comparison unavailable';
+    else {
+      const gap=flow-value;
+      cls=gap>=0?' is-met':' is-below';
+      detail=gap===0?'Met · at benchmark':gap>0?'Met · '+fmt(gap,0)+' cfs above':'Below · '+fmt(Math.abs(gap),0)+' cfs short';
+    }
+    row.append(el('div','prrip-flow-status'+cls,detail));
+    rows.append(row);
+  };
+  addRow('Current discharge',flow,true);
+  for(const ref of references) addRow(ref.label,ref.value,false,ref.fullLabel);
+  for(const tick of compScale.ticks){
+    const mark=el('span','',fmt(tick,0));mark.style.left=(tick/compScale.max*100)+'%';comparisonAxis.append(mark);
+  }
 }
 
 
