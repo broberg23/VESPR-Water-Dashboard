@@ -2352,7 +2352,7 @@ SOFTWARE.
 &lt;/style&gt;
 &lt;small id=&quot;vxsource&quot;&gt;Platte basin / Sentinel-2&lt;/small&gt;
 &lt;h2&gt;Vegetation change · NDVI&lt;/h2&gt;
-Left shows reference NDVI. Right shows the change from reference to comparison. Dates default to the first day of the current month and the same month last year. Pan or zoom either map.
+Left shows reference NDVI. Right shows the change from reference to comparison. Dates default to the first day of the current month and the same month last year. Select a watershed to mask both maps and statistics to its USGS HUC6 boundary. Pan or zoom either map.
 &lt;div class=&quot;vxrow&quot;&gt;
 &lt;label&gt;Window&lt;select id=&quot;vxperiod&quot;&gt;&lt;option value=&quot;m&quot;&gt;Calendar month&lt;/option&gt;&lt;option value=&quot;7&quot;&gt;7 days&lt;/option&gt;&lt;option value=&quot;14&quot;&gt;14 days&lt;/option&gt;&lt;option value=&quot;21&quot;&gt;21 days&lt;/option&gt;&lt;option value=&quot;1&quot;&gt;Exact date&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
 &lt;label&gt;A · Reference&lt;input type=&quot;date&quot; id=&quot;vxa&quot;&gt;&lt;/label&gt;
@@ -2360,7 +2360,7 @@ Left shows reference NDVI. Right shows the change from reference to comparison. 
 &lt;button id=&quot;vxrun&quot;&gt;Update maps&lt;/button&gt;&lt;button id=&quot;vxswap&quot;&gt;Swap dates&lt;/button&gt;
 &lt;/div&gt;
 
-&lt;div class=&quot;vxrow&quot;&gt;&lt;button id=&quot;vxhome&quot;&gt;Basin overview&lt;/button&gt;&lt;label&gt;Latitude, longitude&lt;input id=&quot;vxcoords&quot; placeholder=&quot;40.87, -98.32&quot; size=&quot;19&quot;&gt;&lt;/label&gt;&lt;button id=&quot;vxgo&quot;&gt;Go&lt;/button&gt;
+&lt;div class=&quot;vxrow&quot;&gt;&lt;label&gt;Watershed filter&lt;select id=&quot;vxbasin&quot;&gt;&lt;option value=&quot;full&quot; selected&gt;Entire Platte River Basin&lt;/option&gt;&lt;option value=&quot;north&quot;&gt;North Platte River Basin&lt;/option&gt;&lt;option value=&quot;south&quot;&gt;South Platte River Basin&lt;/option&gt;&lt;option value=&quot;central&quot;&gt;Central Platte River Basin&lt;/option&gt;&lt;option value=&quot;lower&quot;&gt;Lower Platte River Basin&lt;/option&gt;&lt;option value=&quot;elkhorn&quot;&gt;Elkhorn River Basin&lt;/option&gt;&lt;option value=&quot;loup&quot;&gt;Loup River Basin&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;button id=&quot;vxhome&quot;&gt;Basin overview&lt;/button&gt;&lt;label&gt;Latitude, longitude&lt;input id=&quot;vxcoords&quot; placeholder=&quot;40.87, -98.32&quot; size=&quot;19&quot;&gt;&lt;/label&gt;&lt;button id=&quot;vxgo&quot;&gt;Go&lt;/button&gt;
 &lt;label&gt;Overlay opacity&lt;input type=&quot;range&quot; id=&quot;vxopacity&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;95&quot;&gt;&lt;/label&gt;&lt;button type=&quot;button&quot; id=&quot;vxlabels&quot; aria-pressed=&quot;true&quot; title=&quot;Toggle place and road labels on both maps&quot;&gt;Labels on&lt;/button&gt;&lt;span id=&quot;vxloc&quot;&gt;&lt;/span&gt;&lt;/div&gt;
 &lt;div id=&quot;vxmsg&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
 &lt;style&gt;
@@ -2446,6 +2446,29 @@ $(&#x27;labels&#x27;).onclick=()=&gt;{
  names246.forEach((l,i)=&gt;on?l.addTo(maps[i]):l.remove());
  $(&#x27;labels&#x27;).setAttribute(&#x27;aria-pressed&#x27;,String(on));$(&#x27;labels&#x27;).textContent=on?&#x27;Labels on&#x27;:&#x27;Labels off&#x27;;
 };
+const basinCodes={full:[&#x27;101800&#x27;,&#x27;101900&#x27;,&#x27;102001&#x27;,&#x27;102002&#x27;,&#x27;102100&#x27;,&#x27;102200&#x27;],north:[&#x27;101800&#x27;],south:[&#x27;101900&#x27;],central:[&#x27;102001&#x27;],lower:[&#x27;102002&#x27;],elkhorn:[&#x27;102200&#x27;],loup:[&#x27;102100&#x27;]};
+let boundaryData=null,boundaryPromise=null,basinMask=null,insideCount=0,basinOutlines=[];
+const basinName=()=&gt;$(&#x27;basin&#x27;).selectedOptions[0].textContent;
+async function loadBoundaries(){
+ if(boundaryData)return boundaryData;
+ if(!boundaryPromise)boundaryPromise=(async()=&gt;{
+ const base=&#x27;https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer&#x27;;
+ const json=async url=&gt;{const r=await fetch(url,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error(&#x27;Watershed service unavailable&#x27;);return r.json()};
+ const meta=await json(base+&#x27;?f=json&#x27;);const layer=meta.layers?.find(l=&gt;/HUC.?6|6.digit/i.test(l.name));if(!layer)throw Error(&#x27;HUC6 layer unavailable&#x27;);
+ const q=new URLSearchParams({where:&quot;huc6 IN (&#x27;&quot;+basinCodes.full.join(&quot;&#x27;,&#x27;&quot;)+&quot;&#x27;)&quot;,outFields:&#x27;huc6,name&#x27;,returnGeometry:&#x27;true&#x27;,outSR:&#x27;4326&#x27;,maxAllowableOffset:&#x27;0.002&#x27;,f:&#x27;geojson&#x27;});
+ const data=await json(base+&#x27;/&#x27;+layer.id+&#x27;/query?&#x27;+q);if(data.type!==&#x27;FeatureCollection&#x27;||!basinCodes.full.every(code=&gt;data.features.some(f=&gt;String(f.properties.huc6??f.properties.HUC6)===code&amp;&amp;f.geometry)))throw Error(&#x27;Incomplete watershed boundaries&#x27;);return boundaryData=data;
+ })().catch(e=&gt;{boundaryPromise=null;throw e});return boundaryPromise;
+}
+function selectedBoundary(){return {type:&#x27;FeatureCollection&#x27;,features:boundaryData.features.filter(f=&gt;basinCodes[$(&#x27;basin&#x27;).value].includes(String(f.properties.huc6??f.properties.HUC6)))}}
+function drawBoundary(){basinOutlines.forEach(l=&gt;l.remove());basinOutlines=maps.map(m=&gt;L.geoJSON(selectedBoundary(),{style:{color:&#x27;#f7d77b&#x27;,weight:2,opacity:.9,fill:false},interactive:false}).addTo(m));}
+function makeMask(view){
+ const c=document.createElement(&#x27;canvas&#x27;);c.width=W;c.height=H;const ctx=c.getContext(&#x27;2d&#x27;);const m=primary(),z=m.getZoom(),tl=m.project(view.getNorthWest(),z),br=m.project(view.getSouthEast(),z);
+ for(const f of selectedBoundary().features){const polygons=f.geometry.type===&#x27;Polygon&#x27;?[f.geometry.coordinates]:f.geometry.type===&#x27;MultiPolygon&#x27;?f.geometry.coordinates:[];for(const poly of polygons){ctx.beginPath();for(const ring of poly){ring.forEach(([lng,lat],i)=&gt;{const p=m.project([lat,lng],z),x=(p.x-tl.x)*W/(br.x-tl.x),y=(p.y-tl.y)*H/(br.y-tl.y);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath()}ctx.fill(&#x27;evenodd&#x27;)}}
+ const rgba=ctx.getImageData(0,0,W,H).data;basinMask=new Uint8Array(N);insideCount=0;for(let i=0;i&lt;N;i++){if(rgba[i*4+3]&gt;=128){basinMask[i]=1;insideCount++}}
+}
+let basinFit=true;
+async function selectBasin(){clear();basinFit=true;schedule()}
+$(&#x27;basin&#x27;).onchange=selectBasin;
 const layers=[],dots=maps.map(m=&gt;L.circleMarker(m.getCenter(),{radius:6,weight:2,color:&#x27;white&#x27;,fillColor:&#x27;#112e43&#x27;,fillOpacity:.6,interactive:false}));
 const date=d=&gt;new Date(d+&#x27;T12:00Z&#x27;).toLocaleDateString(&#x27;en-US&#x27;,{day:&#x27;numeric&#x27;,month:&#x27;short&#x27;,year:&#x27;numeric&#x27;,timeZone:&#x27;UTC&#x27;}),acre=n=&gt;n*pixelArea/4046.8564224;
 const green=[&#x27;#ab7047&#x27;,&#x27;#dfba7d&#x27;,&#x27;#f2e8b5&#x27;,&#x27;#c7db8b&#x27;,&#x27;#88bd66&#x27;,&#x27;#419951&#x27;,&#x27;#137447&#x27;,&#x27;#004633&#x27;],change=[&#x27;#992e17&#x27;,&#x27;#d96229&#x27;,&#x27;#f5ae64&#x27;,&#x27;#fee0b3&#x27;,&#x27;#f5f3e8&#x27;,&#x27;#c3e4cc&#x27;,&#x27;#73c7ab&#x27;,&#x27;#239582&#x27;,&#x27;#006051&#x27;],grey=&#x27;#adb9c0&#x27;,blue=&#x27;#126496&#x27;,lost=&#x27;#ef7632&#x27;,gain=&#x27;#00b79d&#x27;;
@@ -2463,6 +2486,7 @@ function render(painted=false){
 if(!A||!B)return;
  let ctx=[&#x27;ca&#x27;,&#x27;cb&#x27;].map(k=&gt;$(k).getContext(&#x27;2d&#x27;)),im=ctx.map(c=&gt;c.createImageData(W,H)),n=0,valid=0,x=0,y=0,count=[0,0,0],dry=0;
  for(let i=0;i&lt;N;i++){
+ if(!basinMask?.[i])continue;
  let a=A.p[i*2],b=B.p[i*2],u=A.p[i*2+1]&gt;=10,v=B.p[i*2+1]&gt;=10,l=grey,r=grey;
  if(a!==-128&amp;&amp;b!==-128){
  valid++;
@@ -2481,12 +2505,12 @@ if(!painted){paint(im[0].data,i,a===-128?grey:u?blue:ramp(green,a/100));if(a!==-
  if(!painted)ctx.forEach((c,i)=&gt;c.putImageData(im[i],0,0));
  let fmt=z=&gt;!n?&#x27;—&#x27;:water?Math.round(acre(z)).toLocaleString(&#x27;en-US&#x27;)+&#x27; ac&#x27;:(z/n/100).toFixed(A.product?2:3);
  const change=n?(y-x)/n/100:0;
- $(&#x27;title&#x27;).textContent=&#x27;Vegetation conditions · Current map area&#x27;;
+ $(&#x27;title&#x27;).textContent=&#x27;Vegetation conditions · &#x27;+basinName()+&#x27; · Visible area&#x27;;
  $(&#x27;stats&#x27;).innerHTML=[[&#x27;Previous year · &#x27;+date(A.date),fmt(x)],[&#x27;Current year · &#x27;+date(B.date),fmt(y)],[&#x27;NDVI change&#x27;,(!n?&#x27;&#x27;:change&gt;0?&#x27;+&#x27;:&#x27;&#x27;)+fmt(y-x)]].map(([t,v])=&gt;&#x27;&lt;div&gt;&lt;small&gt;&#x27;+t+&#x27;&lt;/small&gt;&lt;b&gt;&#x27;+v+&#x27;&lt;/b&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);
 $(&#x27;la&#x27;).textContent=&#x27;Reference · &#x27;+date(A.date);$(&#x27;lb&#x27;).textContent=&#x27;Comparison · &#x27;+date(B.date);
  const key=water?[[blue,&#x27;Water&#x27;],[&#x27;#cdd7cb&#x27;,&#x27;Land&#x27;]]:[[green[0],&#x27;≤ 0&#x27;],[green[2],&#x27;0.25&#x27;],[green[4],&#x27;0.50&#x27;],[green[6],&#x27;0.75&#x27;],[green[7],&#x27;≥ 0.88&#x27;],[blue,&#x27;Water&#x27;]];
 if(A.product)key.pop();$(&#x27;legb&#x27;).textContent=&#x27;Basemap shows through where water or missing data prevents comparison.&#x27;;$(&#x27;lega&#x27;).innerHTML=legend([...key,[grey,&#x27;No data&#x27;]]);
- $(&#x27;read&#x27;).textContent=!n?&#x27;No comparable pixels. Try a wider window.&#x27;:(valid&lt;N*.8?&#x27;Limited visibility. &#x27;:&#x27;&#x27;)+&#x27;Hover or tap either map to inspect the same location on both dates. Only paired valid pixels contribute to change.&#x27;;
+ $(&#x27;read&#x27;).textContent=!n?&#x27;No comparable pixels. Try a wider window.&#x27;:(valid&lt;insideCount*.8?&#x27;Limited visibility. &#x27;:&#x27;&#x27;)+&#x27;Hover or tap either map to inspect the same location on both dates. Only paired valid pixels contribute to change.&#x27;;
 
  $(&#x27;summary&#x27;).textContent=&#x27;Vegetation change compared with last year&#x27;;
  const labels=[&#x27;Less green&#x27;,&#x27;Little change&#x27;,&#x27;Greener&#x27;], colors=[&#x27;#c45c36&#x27;,&#x27;#91a6ab&#x27;,&#x27;#008573&#x27;];
@@ -2494,7 +2518,7 @@ if(A.product)key.pop();$(&#x27;legb&#x27;).textContent=&#x27;Basemap shows throu
  $(&#x27;break&#x27;).innerHTML=&#x27;&lt;div style=&quot;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin:12px 0&quot;&gt;&#x27;+labels.map((t,i)=&gt;&#x27;&lt;div&gt;&lt;strong style=&quot;font-size:22px;color:&#x27;+colors[i]+&#x27;&quot;&gt;&#x27;+(n?shares[i].toFixed(1)+&#x27;%&#x27;:&#x27;—&#x27;)+&#x27;&lt;/strong&gt;&lt;br&gt;&#x27;+t+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&lt;div style=&quot;display:flex;height:12px;background:#edf2f4;border-radius:5px;overflow:hidden&quot;&gt;&#x27;+shares.map((v,i)=&gt;&#x27;&lt;div style=&quot;width:&#x27;+v+&#x27;%;background:&#x27;+colors[i]+&#x27;&quot;&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&lt;p style=&quot;font-size:12px;margin:8px 0&quot;&gt;Share of comparable pixels. Less green: NDVI change ≤ −0.10; greener: ≥ +0.10; little change: between these thresholds.&lt;/p&gt;&#x27;;
  $(&#x27;chartlabel&#x27;).textContent=&#x27;Overall conditions&#x27;;
  const interpretation=!n?&#x27;No comparable imagery is available.&#x27;:Math.abs(change)&lt;0.01?&#x27;Average greenness is nearly unchanged.&#x27;:(Math.abs(change)&lt;0.10?&#x27;Slightly &#x27;:&#x27;&#x27;)+(change&gt;0?&#x27;greener&#x27;:&#x27;less green&#x27;)+&#x27; than last year.&#x27;;
- $(&#x27;chart&#x27;).innerHTML=&#x27;&lt;p style=&quot;margin:10px 0;font-weight:600&quot;&gt;&#x27;+interpretation+&#x27;&lt;/p&gt;&lt;p style=&quot;margin:8px 0&quot;&gt;Comparable imagery coverage: &lt;b&gt;&#x27;+(100*n/N).toFixed(1)+&#x27;%&lt;/b&gt; of sampled map pixels.&lt;/p&gt;&lt;p style=&quot;font-size:12px;margin:8px 0&quot;&gt;NDVI measures vegetation greenness, not growth directly. Snow, clouds, soil moisture and seasonal conditions may influence results. Statistics update as you pan or zoom.&lt;/p&gt;&#x27;;
+ $(&#x27;chart&#x27;).innerHTML=&#x27;&lt;p style=&quot;margin:10px 0;font-weight:600&quot;&gt;&#x27;+interpretation+&#x27;&lt;/p&gt;&lt;p style=&quot;margin:8px 0&quot;&gt;Comparable imagery coverage: &lt;b&gt;&#x27;+(insideCount?100*n/insideCount:0).toFixed(1)+&#x27;%&lt;/b&gt; of sampled pixels inside the selected watershed.&lt;/p&gt;&lt;p style=&quot;font-size:12px;margin:8px 0&quot;&gt;NDVI measures vegetation greenness, not growth directly. Snow, clouds, soil moisture and seasonal conditions may influence results. Statistics update as you pan or zoom.&lt;/p&gt;&#x27;;
  if(painted)return;
  layers.splice(0).forEach(l=&gt;l.remove());
  maps.forEach((m,i)=&gt;layers.push(L.imageOverlay(ctx[i].canvas.toDataURL(),extent,{opacity:$(&#x27;opacity&#x27;).value/100}).addTo(m)));
@@ -2586,7 +2610,7 @@ maps.forEach((m,j)=&gt;{
  dots.forEach((d,k)=&gt;d.setLatLng(e.latlng).addTo(maps[k]));
  if(!A||!B)return;
  let p=e.containerPoint,size=m.getSize(),i=2*(Math.floor(p.y/size.y*H)*W+Math.floor(p.x/size.x*W));
-  let a=A.p[i+Number(water)],b=B.p[i+Number(water)];
+  if(!basinMask?.[i/2]){$(&#x27;read&#x27;).textContent=&#x27;Outside selected watershed.&#x27;;return} let a=A.p[i+Number(water)],b=B.p[i+Number(water)];
  $(&#x27;read&#x27;).textContent=A.p[i]==-128||B.p[i]==-128?&#x27;No paired observation here.&#x27;:!water&amp;&amp;(A.p[i+1]&gt;=10||B.p[i+1]&gt;=10)?&#x27;Water on one or both dates · excluded from NDVI change.&#x27;:(water?&#x27;NDWI&#x27;:&#x27;NDVI&#x27;)+&#x27;   A  &#x27;+(a/100).toFixed(2)+&#x27;   ·   B  &#x27;+(b/100).toFixed(2)+&#x27;   ·   Change  &#x27;+((b-a)/100).toFixed(2)
 
  });
@@ -2669,6 +2693,9 @@ async function run(){
  controller=new AbortController();let ctrl=controller,timeout=setTimeout(()=&gt;ctrl.abort(),25000);
  $(&#x27;msg&#x27;).textContent=&#x27;Loading both dates for the visible area… The background is navigation imagery.&#x27;;
  try{
+ clearTimeout(timeout);await loadBoundaries();if(id!==seq)return;ctrl.signal.throwIfAborted();timeout=setTimeout(()=&gt;ctrl.abort(),25000);
+ if(basinFit){drawBoundary();busy=true;try{const bounds=basinOutlines[0].getBounds();maps.forEach(m=&gt;m.fitBounds(bounds,{padding:[15,15],animate:false,maxZoom:9}));}finally{busy=false}basinFit=false;view=primary().getBounds();}
+ makeMask(view);if(!insideCount)throw Error(&#x27;No selected watershed pixels in this view. Use Basin overview.&#x27;);
  const jobs=new Map();
  let pair=wide()?await widePair(view,ctrl.signal):await Promise.all([&#x27;a&#x27;,&#x27;b&#x27;].map(async key=&gt;{
  const d=$(key).value;
@@ -2678,7 +2705,7 @@ async function run(){
  const j=key===&#x27;a&#x27;?0:1;
  const cv=$(&#x27;c&#x27;+key),ctx=cv.getContext(&#x27;2d&#x27;),im=ctx.createImageData(W,H);
  for(let i=0;i&lt;N;i++){
- let value=scene.p[2*i];
+ if(!basinMask?.[i])continue;let value=scene.p[2*i];
  paint(im.data,i,value===-128?grey:scene.p[2*i+1]&gt;=10?blue:ramp(green,value/100));
  }
  ctx.putImageData(im,0,0);
@@ -2695,10 +2722,10 @@ async function run(){
  [A,B]=pair;render();
  if(A.product){
  const source=A.product.replace(&#x27;_&#x27;,&#x27; &#x27;);
- $(&#x27;source&#x27;).textContent=&#x27;Platte basin / &#x27;+source+&#x27; · NASA GIBS&#x27;;
+ $(&#x27;source&#x27;).textContent=basinName()+&#x27; / &#x27;+source+&#x27; · NASA GIBS&#x27;;
  $(&#x27;msg&#x27;).textContent=source+&#x27; · Rolling 8-day imagery dated &#x27;+date(A.date)+&#x27; and &#x27;+date(B.date)+&#x27;. Approximate NDVI. Zoom to 10 for Sentinel-2 and date windows.&#x27;+(A.missing+B.missing?&#x27; Some tiles are missing.&#x27;:&#x27;&#x27;);
  }else $(&#x27;msg&#x27;).textContent=(A.id===B.id?&#x27;Same image selected for both dates. &#x27;:&#x27;&#x27;)+&#x27;One scene per date window. Statistics use land visible on both dates.&#x27;;
- }catch(e){if(id===seq){let msg=ctrl.signal.aborted?&#x27;Image request timed out.&#x27;:e.message;clear();$(&#x27;msg&#x27;).textContent=&#x27;Navigation imagery only. &#x27;+msg+&#x27; · Check your connection, adjust dates or zoom in, then select Update maps.&#x27;}}
+ }catch(e){if(id===seq){let msg=ctrl.signal.aborted?&#x27;Image request timed out.&#x27;:e.message;clear();$(&#x27;msg&#x27;).textContent=&#x27;Navigation imagery only; watershed-filtered statistics unavailable. &#x27;+msg+&#x27; · Check your connection, adjust dates or zoom in, then select Update maps.&#x27;}}
  finally{clearTimeout(timeout)}
 }
 let previous=&#x27;&#x27;,oldStyle=&#x27;&#x27;,fallback=false;
@@ -2763,7 +2790,7 @@ new ResizeObserver(()=&gt;{let size=$(&#x27;ma&#x27;).clientWidth+&#x27;x&#x27;+
 $(&#x27;run&#x27;).onclick=()=&gt;{run()};
 $(&#x27;swap&#x27;).onclick=()=&gt;{let a=$(&#x27;a&#x27;).value;$(&#x27;a&#x27;).value=$(&#x27;b&#x27;).value;$(&#x27;b&#x27;).value=a;if(A&amp;&amp;B){[A,B]=[B,A];render()}else {clear();run()}};
 for(let key of [&#x27;a&#x27;,&#x27;b&#x27;,&#x27;period&#x27;])$(key).onchange=()=&gt;{clear();schedule()};
-$(&#x27;home&#x27;).onclick=()=&gt;maps[0].setView(basinCenter,basinZoom,{animate:false});
+$(&#x27;home&#x27;).onclick=selectBasin;
 $(&#x27;go&#x27;).onclick=()=&gt;{let [lat,lng]=$(&#x27;coords&#x27;).value.trim().split(/[, ]+/).map(Number);if(!(lat&gt;0&amp;&amp;lat&lt;80&amp;&amp;lng&gt;=-180&amp;&amp;lng&lt;=180))return $(&#x27;msg&#x27;).textContent=&#x27;Enter latitude and longitude, for example 40.87, -98.32&#x27;;maps[0].setView([lat,lng],Math.max(13,maps[0].getZoom()),{animate:false});schedule()};
 $(&#x27;coords&#x27;).onkeydown=e=&gt;{if(e.key===&#x27;Enter&#x27;)$(&#x27;go&#x27;).click()};
 new ResizeObserver(()=&gt;{if(frameElement&amp;&amp;!focusKey)frameElement.style.height=Math.ceil(document.querySelector(&#x27;section&#x27;).getBoundingClientRect().height+3)+&#x27;px&#x27;}).observe(document.querySelector(&#x27;section&#x27;));
