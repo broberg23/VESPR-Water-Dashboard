@@ -766,6 +766,27 @@ body[data-layout="mobile"] #dashboard-main table th{padding:7px 8px}
 @media(max-width:700px){#dashboard-main .teacup-row,#dashboard-main #inlandTeacupGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard-main .teacup-card{padding:10px 7px!important}}
 body[data-layout="mobile"] #dashboard-main .teacup-svg{max-width:220px}
 </style>
+<style id="inland-lake-widths">
+/* Match the six downstream columns on wide screens. Let inland cards wrap in pairs. */
+#dashboard-main #inlandTeacupGrid {
+  width:100%;max-width:960px;display:flex;flex-wrap:wrap;
+  justify-content:flex-start;gap:10px;container-type:inline-size;
+}
+#dashboard-main #inlandTeacupGrid > .teacup-card {
+  flex:0 1 calc((100% - 30px) / 4); min-width:0;
+}
+@media (min-width: 1140px) {
+  #dashboard-main #inlandTeacupGrid {
+    max-width:min(100%,max(790px,calc((100% - 5px) * 2 / 3)));
+  }
+}
+@container (max-width: 789.99px) {
+  #dashboard-main #inlandTeacupGrid > .teacup-card { flex-basis:calc((100% - 10px) / 2);max-width:235px }
+}
+@container (max-width: 379.99px) {
+  #dashboard-main #inlandTeacupGrid > .teacup-card {flex-basis:100%;margin-inline:auto}
+}
+</style>
 </head>
 <body>
 <a class="app-skip" href="#dashboard-main">Skip to dashboard</a>
